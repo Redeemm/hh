@@ -1,0 +1,12 @@
+  _    _   ___    _    _                     _____ _____
+ | |  | | |__ \  | |  | |              /\   |  __ \_   _|
+ | |__| |    ) | | |__| |             /  \  | |__) || |
+ |  __  |   / /  |  __  |            / /\ \ |  ___/ | |
+ | |  | |  / /_  | |  | |           / ____ \| |    _| |_
+ |_|  |_| |____| |_|  |_|          /_/    \_\_|   |_____|
+                           ______
+                          |______|
+Application Name -> ${spring.application.name}
+Application Port -> ${server.port}
+Spring Boot Version -> ${spring-boot.version}
+
