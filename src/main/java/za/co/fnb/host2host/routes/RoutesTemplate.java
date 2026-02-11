@@ -16,6 +16,11 @@ public class RoutesTemplate extends RouteBuilder {
         restConfiguration()
                 .component("platform-http")
                 .contextPath("/host2host/api/v1")
+                .apiContextPath("/api-docs")
+                .apiProperty("api.title", "Host2Host API")
+                .apiProperty("api.version", "1.0.0")
+                .apiProperty("api.description", "API documentation for Host2Host application")
+                .apiProperty("api.base.path", "/host2host/api/v1")
                 .bindingMode(RestBindingMode.json)
                 .enableCORS(true)
                 .port(serverPort);

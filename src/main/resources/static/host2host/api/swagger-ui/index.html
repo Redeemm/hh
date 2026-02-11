@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Host2Host API - Swagger UI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@4/swagger-ui.css" />
+  <style>
+    body { margin:0; padding:0; }
+  </style>
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@4/swagger-ui-bundle.js"></script>
+  <script>
+    window.onload = function() {
+      // URL of the Camel-generated OpenAPI JSON
+      const apiDocsUrl = '/host2host/api/v1/api-docs';
+
+      // Compute a sensible local server URL (origin + contextPath)
+      const localServerUrl = window.location.origin + '/host2host/api/v1';
+
+      // Fetch the OpenAPI JSON, normalize/patch servers, then render via spec
+      fetch(apiDocsUrl)
+        .then(function(response) {
+          if (!response.ok) throw new Error('Failed to fetch api-docs: ' + response.status);
+          return response.json();
+        })
+        .then(function(spec) {
+          // Ensure servers array exists
+          spec.servers = spec.servers || [];
+
+          // Replace any servers that use 0.0.0.0 with the localServerUrl
+          for (var i = 0; i < spec.servers.length; i++) {
+            var s = spec.servers[i];
+            try {
+              if (s && typeof s.url === 'string' && s.url.indexOf('0.0.0.0') !== -1) {
+                spec.servers[i].url = localServerUrl;
+              }
+            } catch (e) {
+              // ignore malformed server entries
+            }
+          }
+
+          // Add local server at front if not present
+          var hasLocal = spec.servers.some(function(s) { return s && s.url === localServerUrl; });
+          if (!hasLocal) {
+            spec.servers.unshift({ url: localServerUrl, description: 'Local server' });
+          }
+
+          // Render Swagger UI using the patched spec
+          SwaggerUIBundle({
+            spec: spec,
+            dom_id: '#swagger-ui',
+            presets: [SwaggerUIBundle.presets.apis],
+            layout: 'BaseLayout',
+            deepLinking: true,
+            // Ensure Try-it-out requests are rewritten to use the browser origin
+            requestInterceptor: function(req) {
+              try {
+                // Create an absolute URL using the current location as base
+                var absolute = new URL(req.url, window.location.href);
+
+                // If the request targets 0.0.0.0 or an unreachable host, rewrite to current origin
+                if (absolute.hostname === '0.0.0.0' || absolute.hostname === '127.0.0.1') {
+                  absolute.protocol = window.location.protocol;
+                  absolute.hostname = window.location.hostname;
+                  absolute.port = window.location.port;
+                  req.url = absolute.toString();
+                }
+              } catch (e) {
+                // ignore URL errors
+              }
+              return req;
+            }
+          });
+        })
+        .catch(function(err) {
+          document.getElementById('swagger-ui').innerHTML = '<pre style="color:crimson">Error loading OpenAPI JSON:\n' + (err && err.message ? err.message : err) + '\n\nTried: ' + apiDocsUrl + '</pre>';
+          console.error(err);
+        });
+    };
+  </script>
+</body>
+</html>
+

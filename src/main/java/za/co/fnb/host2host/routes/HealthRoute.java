@@ -16,12 +16,6 @@ public class HealthRoute extends RoutesTemplate {
     public void configure() throws Exception{
 
         super.configure();
-//        restConfiguration()
-//                .component("platform-http")
-//                .contextPath("/host2host/api/v1")
-//                .bindingMode(RestBindingMode.json)
-//                .enableCORS(true)
-//                .port(serverPort);
 
         rest("health").description("Host2Host API Health Check Endpoint")
                 .id("health-check-v1")
