@@ -1,4 +1,4 @@
-package za.co.fnb.host2host;
+package za.co.fnb;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
