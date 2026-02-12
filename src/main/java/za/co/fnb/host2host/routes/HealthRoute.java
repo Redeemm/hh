@@ -1,23 +1,31 @@
 package za.co.fnb.host2host.routes;
 
+import lombok.RequiredArgsConstructor;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.rest.RestBindingMode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
+import za.co.fnb.host2host.processor.AuditProcessor;
 
 @Component
+@RequiredArgsConstructor
 public class HealthRoute extends RoutesTemplate {
 
     @Value("${server.port}")
     private String serverPort;
+
+    private final AuditProcessor auditProcessor;
 
     @Override
     public void configure() throws Exception{
 
         super.configure();
 
-        rest("health").description("Host2Host API Health Check Endpoint")
+        rest("health")
+                .tag("Health")
+                .description("Host2Host API Health Check Endpoint")
                 .id("health-check-v1")
                 .produces(MediaType.TEXT_PLAIN_VALUE)
                 .bindingMode(RestBindingMode.auto)
@@ -26,7 +34,9 @@ public class HealthRoute extends RoutesTemplate {
                     .to("direct:healthCheck");
 
         from("direct:healthCheck")
-                .setBody(constant("Healthy"));
+                .process(auditProcessor)
+                .setBody(constant("Healthy"))
+                .process(exchange -> auditProcessor.completeAudit(exchange,"Heath check"));
 
     }
 

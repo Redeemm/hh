@@ -1,9 +1,8 @@
 package za.co.fnb.host2host.model;
 
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import jakarta.persistence.*;
 import lombok.Builder;
-import org.hibernate.annotations.CreationTimestamp;
+import lombok.Data;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
@@ -11,6 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Builder
+@Data
 @Table(name = "audits")
 public class Audit {
 
@@ -18,6 +18,10 @@ public class Audit {
     @UuidGenerator
     @GeneratedValue
     private UUID id;
+
+    private String routeId;
+
+    private String httpMethod;
 
     private String action;
 
@@ -38,6 +42,17 @@ public class Audit {
 
     private String requestBody;
 
+    private Integer responseStatusCode;
+
+    private Long executionTimeMs;
+
+    @Column(columnDefinition = "TEXT")
+    private String exceptionMessage;
+
+    private String exceptionType;
+
+    private String status;
+
     private String responseBody;
 
     private String oldValues;
@@ -46,7 +61,9 @@ public class Audit {
 
     private String userIp;
 
-    @CreationTimestamp
-    @Builder.Default
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime createdAt;
+
+    private LocalDateTime completedAt;
+
+    private String requestId;
 }
