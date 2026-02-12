@@ -1,4 +1,4 @@
-package za.co.fnb.host2host;
+package za.co.fnb;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
