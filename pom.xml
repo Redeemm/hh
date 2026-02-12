@@ -93,6 +93,18 @@
             <version>${camel.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.apache.camel.springboot</groupId>
+            <artifactId>camel-bean-validator-starter</artifactId>
+            <version>${camel.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>za.co.fnb</groupId>
+            <artifactId>camp-security</artifactId>
+            <version>0.0.4</version>
+        </dependency>
+
     </dependencies>
 
 	<build>

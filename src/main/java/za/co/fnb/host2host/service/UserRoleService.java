@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import za.co.fnb.host2host.dto.userRole.AddUserRoleRequest;
 import za.co.fnb.host2host.model.UserRole;
 import za.co.fnb.host2host.repository.UserRoleRepository;
 
@@ -35,7 +36,9 @@ public class UserRoleService {
     }
 
     @Transactional
-    public UserRole save(UserRole userRole) {
+    public UserRole save(AddUserRoleRequest userRole) {
+
+
         return userRoleRepository.save(userRole);
     }
 

@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import za.co.fnb.host2host.model.Audit;
@@ -35,9 +36,10 @@ public class AuditService {
         return auditRepository.findById(id);
     }
 
+    @Async("auditExecutor")
     @Transactional
-    public Audit save(Audit audit) {
-        return auditRepository.save(audit);
+    public void save(Audit audit) {
+        auditRepository.save(audit);
     }
 
     @Transactional

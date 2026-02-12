@@ -1,16 +1,20 @@
 package za.co.fnb.host2host.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Data
 @Entity
 @Builder
-@Data
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "audits")
 public class Audit {
 
