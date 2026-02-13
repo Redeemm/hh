@@ -1,4 +1,4 @@
-package model;
+package za.co.fnb.host2host.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

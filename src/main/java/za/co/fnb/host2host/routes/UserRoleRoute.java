@@ -6,6 +6,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import za.co.fnb.host2host.dto.userRole.AddUserRoleRequest;
 import za.co.fnb.host2host.model.UserRole;
+import za.co.fnb.host2host.processor.AuditProcessor;
 import za.co.fnb.host2host.service.UserRoleService;
 
 @Component
@@ -15,6 +16,7 @@ public class UserRoleRoute extends RoutesTemplate {
     public static final String API_CONTROLLER = "user-roles";
 
     private final UserRoleService userRoleService;
+    private final AuditProcessor auditProcessor;
 
     @Override
     public void configure() throws Exception {
@@ -73,13 +75,16 @@ public class UserRoleRoute extends RoutesTemplate {
                 });
 
         from("direct:createUserRole")
+                .process(auditProcessor)
                 .routeId("createUserRoleRoute")
                 .to("bean-validator://addUserRoleValidator")
                 .bean(userRoleService,"save")
                 .process(exchange -> {
                     AddUserRoleRequest userRole = exchange.getIn().getBody(AddUserRoleRequest.class);
                     exchange.getIn().setBody(userRoleService.save(userRole));
-                });
+                })
+                .process(exchange -> auditProcessor.completeAudit(exchange,"Create new user role"))
+        ;
 
         from("direct:updateUserRole")
                 .routeId("updateUserRoleRoute")

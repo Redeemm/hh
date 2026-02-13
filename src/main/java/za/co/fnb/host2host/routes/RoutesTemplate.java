@@ -1,15 +1,21 @@
 package za.co.fnb.host2host.routes;
 
+import org.apache.camel.LoggingLevel;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.rest.RestBindingMode;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import za.co.fnb.host2host.processor.InternalExceptionProcessor;
 
 @Component
 public class RoutesTemplate extends RouteBuilder {
 
     @Value("${server.port}")
     private String serverPort;
+
+    @Autowired
+    private InternalExceptionProcessor internalExceptionProcessor;
 
     @Override
     public void configure() throws Exception {
@@ -22,7 +28,14 @@ public class RoutesTemplate extends RouteBuilder {
                 .apiProperty("api.description", "API documentation for Host2Host application")
                 .apiProperty("api.base.path", "/host2host/api/v1")
                 .bindingMode(RestBindingMode.json)
+                .skipBindingOnErrorCode(true)
                 .enableCORS(true)
                 .port(serverPort);
+
+        onException(Exception.class)
+                .log(LoggingLevel.INFO, "Exception handler was initiated.")
+                .handled(true)
+                .process(internalExceptionProcessor)
+                .marshal().json();
     }
 }

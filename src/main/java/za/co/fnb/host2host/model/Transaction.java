@@ -1,12 +1,11 @@
-package model;
+package za.co.fnb.host2host.model;
 
-import enums.TransactionStatus;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import jakarta.persistence.*;
-
+import za.co.fnb.host2host.enums.TransactionStatus;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

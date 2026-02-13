@@ -1,39 +1,36 @@
-package model;
+package za.co.fnb.host2host.model;
 
-import enums.ProductStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import za.co.fnb.host2host.enums.ServiceStatus;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "products")
-public class Product {
+@Table(name = "services")
+public class Service {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer productId;
+    private Integer servicedId;
 
     private String name;
     private String code;
 
     @ManyToOne
-    private ProductType type;
+    private Product product;
 
     @Enumerated(EnumType.STRING)
-    private ProductStatus status;
-
-    @OneToMany(mappedBy = "product")
-    private List<Service> services;
+    private ServiceStatus status;
 
     private LocalDateTime createdAt;
     private LocalDateTime lastUpdated;
 }
+

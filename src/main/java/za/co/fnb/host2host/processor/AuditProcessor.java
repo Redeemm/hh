@@ -52,6 +52,7 @@ public class AuditProcessor implements Processor {
         Audit audit = Audit.builder()
                 .requestId(requestId)
                 .routeId(routeId)
+                .xRequestId(requestId)
                 .createdAt(LocalDateTime.now())
                 .status("PENDING")
                 .build();
@@ -141,6 +142,9 @@ public class AuditProcessor implements Processor {
 
         //String xRequestId = exchange.getIn().getHeader("X-Request-ID", String.class);
         //audit.setXRequestId(xRequestId);
+
+//        String xSrcApp = exchange.getIn().getHeader("X-SrcApp", String.class);
+//        audit.setXSrcApp(xSrcApp);
 
     }
 

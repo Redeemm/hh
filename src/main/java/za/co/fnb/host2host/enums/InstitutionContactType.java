@@ -1,4 +1,4 @@
-package enums;
+package za.co.fnb.host2host.enums;
 
 public enum InstitutionContactType {
     PHONE, WEBSITE, EMAIL

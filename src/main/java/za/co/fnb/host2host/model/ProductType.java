@@ -1,6 +1,5 @@
-package model;
+package za.co.fnb.host2host.model;
 
-import enums.InstitutionCurrency;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,23 +13,15 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "institution_account")
-public class InstitutionAccount {
+@Table(name = "product_types")
+public class ProductType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer institutionAccountId;
+    private Integer productTypeId;
 
+    private String name;
     private String label;
-
-    @ManyToOne
-    @JoinColumn(name = "institution_id")
-    private Institution institution;
-
-    private String accountNumber;
-
-    @Enumerated(EnumType.STRING)
-    private InstitutionCurrency currency;
 
     private LocalDateTime createdAt;
     private LocalDateTime lastUpdated;

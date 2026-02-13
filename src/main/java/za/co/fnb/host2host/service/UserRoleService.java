@@ -36,8 +36,13 @@ public class UserRoleService {
     }
 
     @Transactional
-    public UserRole save(AddUserRoleRequest userRole) {
+    public UserRole save(AddUserRoleRequest role) {
 
+        UserRole userRole = UserRole.builder()
+                .name(role.getName())
+                .groupDn(role.getGroupDn())
+                .description(role.getDescription())
+                .build();
 
         return userRoleRepository.save(userRole);
     }

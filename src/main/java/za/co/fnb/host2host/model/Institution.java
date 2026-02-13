@@ -1,8 +1,12 @@
-package model;
+package za.co.fnb.host2host.model;
 
-import enums.InstitutionStatus;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import za.co.fnb.host2host.enums.InstitutionStatus;
+
 import java.time.LocalDateTime;
 import java.util.List;
 

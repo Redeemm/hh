@@ -29,14 +29,16 @@ public class HealthRoute extends RoutesTemplate {
                 .id("health-check-v1")
                 .produces(MediaType.TEXT_PLAIN_VALUE)
                 .bindingMode(RestBindingMode.auto)
+
                 .get()
+                    .id("health-check-get")
                     .outType(String.class)
                     .to("direct:healthCheck");
 
         from("direct:healthCheck")
                 .process(auditProcessor)
-                .setBody(constant("Healthy"))
-                .process(exchange -> auditProcessor.completeAudit(exchange,"Heath check"));
+                .setBody(constant("Healthy!"))
+                .process(exchange -> auditProcessor.completeAudit(exchange,"Health check"));
 
     }
 

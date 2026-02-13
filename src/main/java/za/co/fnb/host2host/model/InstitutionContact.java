@@ -1,11 +1,11 @@
-package model;
+package za.co.fnb.host2host.model;
 
-import enums.ServiceStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import za.co.fnb.host2host.enums.InstitutionContactType;
 
 import java.time.LocalDateTime;
 
@@ -14,23 +14,23 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Table(name = "services")
-public class Service {
+@Table(name = "institution_contact")
+public class InstitutionContact {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer servicedId;
-
-    private String name;
-    private String code;
+    private Integer institutionContactId;
 
     @ManyToOne
-    private Product product;
+    @JoinColumn(name = "institution_id")
+    private Institution institution;
 
     @Enumerated(EnumType.STRING)
-    private ServiceStatus status;
+    private InstitutionContactType type;
+
+    private String value;
+    private String label;
 
     private LocalDateTime createdAt;
     private LocalDateTime lastUpdated;
 }
-
