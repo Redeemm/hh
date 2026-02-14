@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import za.co.fnb.host2host.model.Audit;
 import za.co.fnb.host2host.repository.AuditRepository;
@@ -29,7 +30,7 @@ public class AuditService {
     }
 
     @Async("auditExecutor")
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void save(Audit audit) {
         auditRepository.save(audit);
     }

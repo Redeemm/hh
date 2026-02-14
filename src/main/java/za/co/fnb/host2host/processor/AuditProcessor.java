@@ -21,7 +21,7 @@ import static org.springframework.util.StringUtils.truncate;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class AuditProcessor implements Processor {
+public class AuditProcessor {
 
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
@@ -37,43 +37,6 @@ public class AuditProcessor implements Processor {
 
     @Value("${camel.body-max-length:1000}")
     private int bodyMaxLength;
-
-    @Override
-    public void process(Exchange exchange) throws Exception {
-//        if(!auditEnabled){
-//            return;
-//        }
-//
-//        String routeId = exchange.getFromRouteId();
-//        log.info("Starting audit for route: {}",routeId);
-//
-//        exchange.setProperty("auditStartTime", System.currentTimeMillis());
-//
-//        // resolve page from exchange property
-//        String page = exchange.getProperty("auditPage", String.class);
-//
-//        // create initial audit entry
-//        Audit audit = Audit.builder()
-//                .routeId(routeId)
-//                .page(page)
-//                .createdAt(LocalDateTime.now())
-//                .status("PENDING")
-//                .build();
-//
-//        log.debug("Audit initialized - Route: {}", routeId);
-//
-//        // get HTTP details
-//        captureHttpDetails(exchange, audit);
-//
-//        // capture request body if enabled
-//        if(includeRequestBody) captureRequestBody(exchange,audit);
-//
-//        log.debug("Audit HTTP details captured - Route: {}, IP: {}, Method: {}",routeId, audit.getUserIp(), audit.getHttpMethod());
-//
-//        // store audit in exchange for later completion
-//        exchange.setProperty("auditEntry",audit);
-
-    }
 
     public void startAudit(Exchange exchange,String action, String page){
         if(!auditEnabled){
@@ -174,7 +137,11 @@ public class AuditProcessor implements Processor {
         audit.setRequestUrl(requestUri);
 
         //IP Address
-        String userIp = exchange.getIn().getHeader(Exchange.HTTP_URI, String.class);
+        String forwarded = exchange.getIn()
+                .getHeader("X-Forwarded-For", String.class);
+        String userIp = forwarded != null
+                ? forwarded.split(",")[0].trim()
+                : exchange.getIn().getHeader("CamelHttpRemoteAddress", String.class);
         audit.setUserIp(userIp);
 
         //User Agent
@@ -223,7 +190,7 @@ public class AuditProcessor implements Processor {
             if(body != null){
                 String bodyStr;
                 if(body instanceof String){
-                    bodyStr = truncate((String)body,bodyMaxLength);
+                    bodyStr = (String)body;
                 } else {
                     bodyStr = objectMapper.writeValueAsString(body);
                 }

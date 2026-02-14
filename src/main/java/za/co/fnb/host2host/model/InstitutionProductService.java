@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import za.co.fnb.host2host.enums.InstitutionProductServiceStatus;
 
 import java.time.LocalDateTime;
@@ -28,7 +30,7 @@ public class InstitutionProductService {
 
     @ManyToOne
     @JoinColumn(name = "service_id")
-    private Service service;
+    private ProductService service;
 
     @ManyToOne
     @JoinColumn(name = "product_id")
@@ -40,6 +42,9 @@ public class InstitutionProductService {
     @Enumerated(EnumType.STRING)
     private InstitutionProductServiceStatus status;
 
+    @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @UpdateTimestamp
     private LocalDateTime lastUpdated;
 }

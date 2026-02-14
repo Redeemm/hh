@@ -28,6 +28,7 @@ public class RoutesTemplate extends RouteBuilder {
 
     @Override
     public void configure() throws Exception {
+
         restConfiguration()
                 .component("platform-http")
                 .contextPath("/host2host/api/v1")

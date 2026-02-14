@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import za.co.fnb.host2host.enums.ProductStatus;
 
 import java.time.LocalDateTime;
@@ -23,17 +25,23 @@ public class Product {
     private Integer productId;
 
     private String name;
+
+    @Column(unique = true)
     private String code;
 
     @ManyToOne
     private ProductType type;
 
     @Enumerated(EnumType.STRING)
-    private ProductStatus status;
+    @Builder.Default
+    private ProductStatus status = ProductStatus.ENABLED;
 
     @OneToMany(mappedBy = "product")
-    private List<Service> services;
+    private List<ProductService> services;
 
+    @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @UpdateTimestamp
     private LocalDateTime lastUpdated;
 }
