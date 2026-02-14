@@ -44,6 +44,7 @@ public class Audit {
 
     private String xSrcApp;
 
+    @Column(columnDefinition = "TEXT")
     private String requestBody;
 
     private Integer responseStatusCode;
@@ -57,10 +58,13 @@ public class Audit {
 
     private String status;
 
+    @Column(columnDefinition = "TEXT")
     private String responseBody;
 
+    @Column(columnDefinition = "TEXT")
     private String oldValues;
 
+    @Column(columnDefinition = "TEXT")
     private String newValues;
 
     private String userIp;
@@ -68,6 +72,4 @@ public class Audit {
     private LocalDateTime createdAt;
 
     private LocalDateTime completedAt;
-
-    private String requestId;
 }

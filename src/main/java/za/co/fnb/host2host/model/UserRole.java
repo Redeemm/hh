@@ -15,19 +15,20 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "user_roles")
+@Table(name = "user_roles", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_user_roles_name", columnNames = "name"),
+        @UniqueConstraint(name = "uk_user_roles_group_dn", columnNames = "group_dn")
+})
 public class UserRole {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(unique = true)
     private String name;
 
     private String description;
 
-    @Column(unique = true)
     private String groupDn;
 
     @Builder.Default

@@ -23,14 +23,6 @@ public class UserRoleService {
         return userRoleRepository.findAll();
     }
 
-    public Page<UserRole> findAll(Pageable pageable) {
-        return userRoleRepository.findAll(pageable);
-    }
-
-    public Page<UserRole> findAll(Specification<UserRole> spec, Pageable pageable) {
-        return userRoleRepository.findAll(spec, pageable);
-    }
-
     public Optional<UserRole> findById(Integer id) {
         return userRoleRepository.findById(id);
     }

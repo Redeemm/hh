@@ -24,14 +24,6 @@ public class AuditService {
         return auditRepository.findAll();
     }
 
-    public Page<Audit> findAll(Pageable pageable) {
-        return auditRepository.findAll(pageable);
-    }
-
-    public Page<Audit> findAll(Specification<Audit> spec, Pageable pageable) {
-        return auditRepository.findAll(spec, pageable);
-    }
-
     public Optional<Audit> findById(UUID id) {
         return auditRepository.findById(id);
     }

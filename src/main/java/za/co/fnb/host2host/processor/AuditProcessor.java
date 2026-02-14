@@ -1,9 +1,12 @@
 package za.co.fnb.host2host.processor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.camel.Exchange;
+import org.apache.camel.Message;
 import org.apache.camel.Processor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -11,6 +14,7 @@ import za.co.fnb.host2host.model.Audit;
 import za.co.fnb.host2host.service.AuditService;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import static org.springframework.util.StringUtils.truncate;
 
@@ -36,6 +40,42 @@ public class AuditProcessor implements Processor {
 
     @Override
     public void process(Exchange exchange) throws Exception {
+//        if(!auditEnabled){
+//            return;
+//        }
+//
+//        String routeId = exchange.getFromRouteId();
+//        log.info("Starting audit for route: {}",routeId);
+//
+//        exchange.setProperty("auditStartTime", System.currentTimeMillis());
+//
+//        // resolve page from exchange property
+//        String page = exchange.getProperty("auditPage", String.class);
+//
+//        // create initial audit entry
+//        Audit audit = Audit.builder()
+//                .routeId(routeId)
+//                .page(page)
+//                .createdAt(LocalDateTime.now())
+//                .status("PENDING")
+//                .build();
+//
+//        log.debug("Audit initialized - Route: {}", routeId);
+//
+//        // get HTTP details
+//        captureHttpDetails(exchange, audit);
+//
+//        // capture request body if enabled
+//        if(includeRequestBody) captureRequestBody(exchange,audit);
+//
+//        log.debug("Audit HTTP details captured - Route: {}, IP: {}, Method: {}",routeId, audit.getUserIp(), audit.getHttpMethod());
+//
+//        // store audit in exchange for later completion
+//        exchange.setProperty("auditEntry",audit);
+
+    }
+
+    public void startAudit(Exchange exchange,String action, String page){
         if(!auditEnabled){
             return;
         }
@@ -43,21 +83,18 @@ public class AuditProcessor implements Processor {
         String routeId = exchange.getFromRouteId();
         log.info("Starting audit for route: {}",routeId);
 
-        //Generate unique request ID - will be updated to get from frontend requests
-        String requestId = java.util.UUID.randomUUID().toString();
-        exchange.setProperty("auditRequestId", requestId);
         exchange.setProperty("auditStartTime", System.currentTimeMillis());
 
         // create initial audit entry
         Audit audit = Audit.builder()
-                .requestId(requestId)
                 .routeId(routeId)
-                .xRequestId(requestId)
+                .action(action)
+                .page(page)
                 .createdAt(LocalDateTime.now())
                 .status("PENDING")
                 .build();
 
-        log.debug("Audit initialized - Route: {}, Request ID {}", routeId,requestId);
+        log.debug("Audit initialized - Route: {}", routeId);
 
         // get HTTP details
         captureHttpDetails(exchange, audit);
@@ -69,14 +106,16 @@ public class AuditProcessor implements Processor {
 
         // store audit in exchange for later completion
         exchange.setProperty("auditEntry",audit);
-
     }
 
-    public void completeAudit(Exchange exchange,String actionName){
-        log.info("completing audit for route: {}",exchange.getFromRouteId());
+    public void completeAudit(Exchange exchange){
+
         if(!auditEnabled){
+            log.info("Audit is disabled, skipping audit completion for route: {}",exchange.getFromRouteId());
             return;
         }
+
+        log.info("completing audit for route: {}",exchange.getFromRouteId());
 
         try{
             String routeId = exchange.getFromRouteId();
@@ -92,12 +131,12 @@ public class AuditProcessor implements Processor {
             if(startTime != null) {
                 long executionTime = System.currentTimeMillis() - startTime;
                 audit.setExecutionTimeMs(executionTime);
+                log.info("Audit execution time calculated - Route: {}, Execution Time: {} ms", routeId, executionTime);
             }
 
             audit.setCompletedAt(LocalDateTime.now());
-            Integer statusCode = exchange.getIn().getHeader(Exchange.HTTP_RESPONSE_CODE, Integer.class);
-            audit.setResponseStatusCode(statusCode != null ? statusCode :  0);
-            audit.setAction(actionName);
+            Integer statusCode = exchange.getMessage().getHeader(Exchange.HTTP_RESPONSE_CODE, Integer.class);
+            audit.setResponseStatusCode(statusCode != null ? statusCode : 200);
 
             log.debug("Audit completion - Route: {}, Status Code: {}, Execution Time: {} ms", routeId, statusCode, audit.getExecutionTimeMs());
 
@@ -115,15 +154,17 @@ public class AuditProcessor implements Processor {
             }
 
             log.info("Finalizing audit - Route: {}, Status: {}, Request ID: {} Exception: {}",
-                    routeId, audit.getStatus(),audit.getRequestId(), audit.getExceptionType());
+                    routeId, audit.getStatus(),audit.getXRequestId(), audit.getExceptionType());
 
             auditService.save(audit);
+
         }catch (Exception e){
             log.error("Failed to complete audit: {}", e.getMessage(), e);
         }
     }
 
     private void captureHttpDetails(Exchange exchange,Audit audit){
+
         //HTTP METHOD
         String httpMethod = exchange.getIn().getHeader(Exchange.HTTP_METHOD, String.class);
         audit.setHttpMethod(httpMethod);
@@ -140,15 +181,21 @@ public class AuditProcessor implements Processor {
         String userAgent = exchange.getIn().getHeader("User-Agent", String.class);
         audit.setUserAgent(userAgent);
 
-        //String xRequestId = exchange.getIn().getHeader("X-Request-ID", String.class);
-        //audit.setXRequestId(xRequestId);
+        //XRequestId
+        String xRequestId = exchange.getIn().getHeader("X-Request-ID", String.class);
+        audit.setXRequestId(xRequestId);
 
-//        String xSrcApp = exchange.getIn().getHeader("X-SrcApp", String.class);
-//        audit.setXSrcApp(xSrcApp);
+        //X-SrcApp
+        String xSrcApp = exchange.getIn().getHeader("X-SrcApp", String.class);
+        audit.setXSrcApp(xSrcApp);
 
     }
 
     private void captureRequestBody(Exchange exchange, Audit audit){
+
+        Boolean auditBodies = exchange.getProperty("auditRequestBody",Boolean.class);
+        if( auditBodies != null && !auditBodies)return;
+
         try{
             Object body = exchange.getIn().getBody();
             if(body != null){
@@ -167,20 +214,24 @@ public class AuditProcessor implements Processor {
     }
 
     private void captureResponseBody(Exchange exchange, Audit audit){
+
+        Boolean auditBodies = exchange.getProperty("auditResponseBody",Boolean.class);
+        if( auditBodies != null && !auditBodies)return;
+
         try{
-            Object body = exchange.getIn().getBody();
+            Object body = exchange.getMessage().getBody();
             if(body != null){
                 String bodyStr;
                 if(body instanceof String){
-                    bodyStr = (String) body;
+                    bodyStr = truncate((String)body,bodyMaxLength);
                 } else {
                     bodyStr = objectMapper.writeValueAsString(body);
                 }
-                audit.setRequestBody(truncate(bodyStr,bodyMaxLength));
+                audit.setResponseBody(truncate(bodyStr,bodyMaxLength));
             }
         }catch (Exception e){
             log.warn("Failed to capture response body for audit: {}", e.getMessage());
-            audit.setRequestBody("Error capturing request body");
+            audit.setResponseBody("Error capturing response body");
         }
     }
 }
