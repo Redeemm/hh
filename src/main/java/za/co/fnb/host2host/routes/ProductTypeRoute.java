@@ -4,9 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.apache.camel.model.rest.RestParamType;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import za.co.fnb.host2host.dto.productType.AddProductTypeRequest;
-import za.co.fnb.host2host.dto.productType.ProductTypeApiResponse;
-import za.co.fnb.host2host.dto.productType.ProductTypeSingleApiResponse;
+import za.co.fnb.host2host.dto.producttype.AddProductTypeRequest;
+import za.co.fnb.host2host.dto.producttype.ProductTypeApiResponse;
+import za.co.fnb.host2host.dto.producttype.ProductTypeSingleApiResponse;
 import za.co.fnb.host2host.model.ProductType;
 import za.co.fnb.host2host.processor.ApiResponseWrapperProcessor;
 import za.co.fnb.host2host.processor.AuditProcessor;
@@ -32,27 +32,27 @@ public class ProductTypeRoute extends RoutesTemplate {
                 .consumes(MediaType.APPLICATION_JSON_VALUE)
                 .produces(MediaType.APPLICATION_JSON_VALUE)
 
-                .get()
+                .get("/index")
                     .id("getAllProductTypes")
                     .description("Retrieve all product types")
                     .outType(ProductTypeApiResponse.class)
                     .to("direct:getAllProductTypes")
 
-                .get("/{id}")
+                .get("/view/{id}")
                     .id("getProductTypeById")
                     .description("Retrieve a product type by ID")
                     .param().name("id").type(RestParamType.path).dataType("integer").required(true).endParam()
                     .outType(ProductTypeSingleApiResponse.class)
                     .to("direct:getProductTypeById")
 
-                .post()
+                .post("/add")
                     .id("createProductType")
                     .description("Create a new product type")
                     .type(AddProductTypeRequest.class)
                     .outType(ProductTypeSingleApiResponse.class)
                     .to("direct:createProductType")
 
-                .put("/{id}")
+                .put("/update/{id}")
                     .id("updateProductType")
                     .description("Update an existing product type")
                     .param().name("id").type(RestParamType.path).dataType("integer").required(true).endParam()

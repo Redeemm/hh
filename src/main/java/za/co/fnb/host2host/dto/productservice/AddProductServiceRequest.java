@@ -1,4 +1,4 @@
-package za.co.fnb.host2host.dto.productService;
+package za.co.fnb.host2host.dto.productservice;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

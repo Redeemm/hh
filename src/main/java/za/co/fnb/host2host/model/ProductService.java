@@ -1,5 +1,6 @@
 package za.co.fnb.host2host.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -29,11 +30,13 @@ public class ProductService {
     private String code;
 
     @ManyToOne
+    @JsonBackReference
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
-    private ServiceStatus status;
+    private ServiceStatus status = ServiceStatus.ACTIVE;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

@@ -1,4 +1,4 @@
-package za.co.fnb.host2host.dto.productService;
+package za.co.fnb.host2host.dto.productservice;
 
 import lombok.Data;
 import za.co.fnb.host2host.enums.ServiceStatus;

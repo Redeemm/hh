@@ -1,4 +1,4 @@
-package za.co.fnb.host2host.dto.productService;
+package za.co.fnb.host2host.dto.productservice;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;

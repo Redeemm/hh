@@ -3,7 +3,7 @@ package za.co.fnb.host2host.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import za.co.fnb.host2host.dto.productType.AddProductTypeRequest;
+import za.co.fnb.host2host.dto.producttype.AddProductTypeRequest;
 import za.co.fnb.host2host.model.ProductType;
 import za.co.fnb.host2host.repository.ProductTypeRepository;
 

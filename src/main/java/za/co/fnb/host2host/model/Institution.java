@@ -26,8 +26,11 @@ public class Institution {
 
     private String name;
 
+    private String location;
+
+    @Builder.Default
     @Enumerated(EnumType.STRING)
-    private InstitutionStatus status;
+    private InstitutionStatus status = InstitutionStatus.DISABLED;
 
     @OneToMany(mappedBy = "institution")
     private List<Transaction> transactions;

@@ -8,34 +8,37 @@ import org.springframework.transaction.annotation.Transactional;
 import za.co.fnb.host2host.dto.product.AddProductRequest;
 import za.co.fnb.host2host.dto.product.ProductResponse;
 import za.co.fnb.host2host.dto.product.UpdateProductRequest;
+import za.co.fnb.host2host.dto.productservice.ProductServiceResponse;
 import za.co.fnb.host2host.model.Product;
 import za.co.fnb.host2host.model.ProductType;
 import za.co.fnb.host2host.repository.ProductRepository;
+import za.co.fnb.host2host.repository.ProductServiceRepository;
 import za.co.fnb.host2host.repository.ProductTypeRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
 public class ProductService {
 
     private final ProductRepository productRepository;
     private final ProductTypeRepository productTypeRepository;
+    private final ProductServiceRepository productServiceRepository;
     private final ModelMapper modelMapper;
 
     public List<Product> findAll() {
         return productRepository.findAll();
     }
 
-    @Transactional
     public ProductResponse save(AddProductRequest request) {
+
         ProductType productType = productTypeRepository.findById(request.getProductTypeId())
                 .orElseThrow(() -> new RuntimeException("ProductType not found with id: " + request.getProductTypeId()));
 
         Product product = Product.builder()
                 .name(request.getName())
-                .code(request.getCode())
+                .code(request.getCode().toUpperCase())
                 .type(productType)
                 .build();
 
@@ -44,7 +47,6 @@ public class ProductService {
         return modelMapper.map(createdProduct, ProductResponse.class);
     }
 
-    @Transactional
     public ProductResponse update(Integer id, UpdateProductRequest request) {
 
         Product product = this.get(id);
@@ -60,7 +62,6 @@ public class ProductService {
         return modelMapper.map(product,ProductResponse.class);
     }
 
-    @Transactional
     public void deleteById(Integer id) {
         productRepository.deleteById(id);
     }

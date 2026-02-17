@@ -1,5 +1,6 @@
 package za.co.fnb.host2host.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -36,6 +37,7 @@ public class Product {
     @Builder.Default
     private ProductStatus status = ProductStatus.ENABLED;
 
+    @JsonManagedReference
     @OneToMany(mappedBy = "product")
     private List<ProductService> services;
 

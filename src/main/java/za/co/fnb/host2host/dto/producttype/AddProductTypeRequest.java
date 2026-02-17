@@ -1,4 +1,4 @@
-package za.co.fnb.host2host.dto.productType;
+package za.co.fnb.host2host.dto.producttype;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

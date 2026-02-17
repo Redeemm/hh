@@ -1,9 +1,9 @@
-package za.co.fnb.host2host.dto.productService;
+package za.co.fnb.host2host.dto.productservice;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import za.co.fnb.host2host.dto.product.ProductResponse;
 import za.co.fnb.host2host.enums.ServiceStatus;
-import za.co.fnb.host2host.model.Product;
 
 import java.time.LocalDateTime;
 
@@ -11,13 +11,13 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class ProductServiceResponse {
 
-    private Integer servicedId;
+    private Integer productServiceId;
 
     private String name;
 
     private String code;
 
-    private Product product;
+    private Integer productId;
 
     private ServiceStatus status;
 

@@ -176,7 +176,7 @@ public class AuditProcessor {
             }
         }catch (Exception e){
             log.warn("Failed to capture request body for audit: {}", e.getMessage());
-            audit.setRequestBody("Error capturing request body");
+            audit.setRequestBody("Error capturing request body OR No request body found");
         }
     }
 
