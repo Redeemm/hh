@@ -26,17 +26,19 @@ public class HealthRoute extends RoutesTemplate {
         rest("health")
                 .tag("Health")
                 .description("Host2Host API Health Check Endpoint")
-                .id("health-check-v1")
+                .id("health-check")
                 .produces(MediaType.TEXT_PLAIN_VALUE)
                 .bindingMode(RestBindingMode.auto)
+
                 .get()
+                    .id("healthCheck")
                     .outType(String.class)
                     .to("direct:healthCheck");
 
         from("direct:healthCheck")
-                .process(auditProcessor)
-                .setBody(constant("Healthy"))
-                .process(exchange -> auditProcessor.completeAudit(exchange,"Heath check"));
+                .process(exchange -> auditProcessor.startAudit(exchange, "Health Check", "Health"))
+                .setBody(constant("Healthy!"))
+                .process(auditProcessor::completeAudit);
 
     }
 

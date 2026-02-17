@@ -5,6 +5,7 @@ import org.apache.camel.Processor;
 import org.springframework.stereotype.Component;
 import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;
 
+import java.util.Collection;
 import java.util.List;
 
 import static za.co.fnb.camp.core.utils.ApiResponseUtil.wrapInSuccessResponse;
@@ -20,7 +21,7 @@ public class ApiResponseWrapperProcessor implements Processor {
         }
 
         Object body = exchange.getMessage().getBody();
-        ApiResponse<Object> wrapped = wrapInSuccessResponse("SUCCESS", List.of(body));
+        ApiResponse<Object> wrapped = wrapInSuccessResponse("SUCCESS", body);
         exchange.getMessage().setBody(wrapped);
     }
 }
