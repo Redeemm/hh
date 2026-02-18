@@ -23,10 +23,12 @@ public class InstitutionCredentials {
     private Integer institutionCredentialId;
 
     private String username;
+
     private String password;
+
     private String apiKey;
+
     private Boolean isApiKeyEnabled;
-    private Integer version;
 
     @OneToOne
     @JoinColumn(name = "institution_id")
@@ -37,5 +39,7 @@ public class InstitutionCredentials {
 
     @UpdateTimestamp
     private LocalDateTime lastUpdated;
+
+    private Integer version;
 }
 

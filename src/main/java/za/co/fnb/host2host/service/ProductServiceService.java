@@ -49,25 +49,15 @@ public class ProductServiceService {
         var result = productServiceRepository.findAllByProduct_ProductId(productId, pageable);
         var data = result.map(ps -> modelMapper.map(ps, ProductServiceResponse.class)).getContent();
 
-        return PaginatedApiResponse.<ProductServiceResponse>builder()
-                .statusMessage("SUCCESS")
-                .serverTimestamp(LocalDateTime.now())
-                .statusCode("000")
-                .records(data)
-                .recordCount(result.getNumberOfElements())
-                .totalRecords((int) result.getTotalElements())
-                .pageNumber(pageNum)
-                .totalPages(result.getTotalPages())
-                .build();
-
-//        return wrapInPaginatedResponse(
-//                "SUCCESS",
-//                data,
-//                (int) result.getTotalElements(),
-//                pageSize,
-//                result.getTotalPages(),
-//                pageNum
-//        );
+        return wrapInPaginatedResponse(
+                "SUCCESS",
+                (int) result.getTotalElements(),
+                data,
+                (int) result.getTotalElements(),
+                pageSize,
+                result.getTotalPages(),
+                pageNum
+        );
     }
 
     public ProductServiceResponse save(AddProductServiceRequest request) {

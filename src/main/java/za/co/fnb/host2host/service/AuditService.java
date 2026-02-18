@@ -1,15 +1,14 @@
 package za.co.fnb.host2host.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import za.co.fnb.camp.core.dto.apiresponse.PaginatedApiResponse;
 import za.co.fnb.host2host.dto.audit.AuditListParams;
 import za.co.fnb.host2host.model.Audit;
 import za.co.fnb.host2host.repository.AuditRepository;
@@ -18,6 +17,10 @@ import za.co.fnb.host2host.spec.AuditSpecification;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import static za.co.fnb.camp.core.utils.ApiResponseUtil.wrapInPaginatedResponse;
+import static za.co.fnb.camp.core.utils.Utils.calculatePageNumber;
+import static za.co.fnb.camp.core.utils.Utils.calculatePageSize;
 
 @Service
 @Transactional
@@ -30,8 +33,7 @@ public class AuditService {
         return auditRepository.findAll();
     }
 
-    public List<Audit> findAll(AuditListParams params) {
-        // Build specifications
+    public PaginatedApiResponse<Audit> findAll(AuditListParams params) {
         Specification<Audit> spec = AuditSpecification.searchByKeyword(params.getSearch())
                 .and(AuditSpecification.hasRouteId(params.getRouteId()))
                 .and(AuditSpecification.hasHttpMethod(params.getHttpMethod()))
@@ -43,20 +45,20 @@ public class AuditService {
                 .and(AuditSpecification.hasUserIp(params.getUserIp()))
                 .and(AuditSpecification.createdBetween(params.getStartDate(), params.getEndDate()));
 
-        // Build pageable
-        List<Audit> audits;
-        if (params.getPage() != null && params.getLimit() != null) {
-            Pageable pageable = PageRequest.of(
-                    params.getPage(),
-                    params.getLimit(),
-                    Sort.by("createdAt").descending()
-            );
-            audits = auditRepository.findAll(spec, pageable).getContent();
-        } else {
-            audits = auditRepository.findAll(spec, Sort.by("createdAt").descending());
-        }
+        int pageNum = calculatePageNumber(params.getPage());
+        int pageSize = calculatePageSize(params.getLimit());
 
-        return audits;
+        var result = auditRepository.findAll(spec, PageRequest.of(pageNum, pageSize, Sort.by("createdAt").descending()));
+
+        return wrapInPaginatedResponse(
+                "SUCCESS",
+                (int) result.getTotalElements(),
+                result.getContent(),
+                (int) result.getTotalElements(),
+                pageSize,
+                result.getTotalPages(),
+                pageNum
+        );
     }
 
     public Optional<Audit> findById(UUID id) {
