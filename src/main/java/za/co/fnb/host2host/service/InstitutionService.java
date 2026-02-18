@@ -4,7 +4,6 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -18,9 +17,9 @@ import za.co.fnb.host2host.model.Institution;
 import za.co.fnb.host2host.repository.InstitutionRepository;
 import za.co.fnb.host2host.spec.InstitutionSpecification;
 
-import java.util.List;
-
 import static za.co.fnb.camp.core.utils.ApiResponseUtil.wrapInPaginatedResponse;
+import static za.co.fnb.camp.core.utils.Utils.calculatePageNumber;
+import static za.co.fnb.camp.core.utils.Utils.calculatePageSize;
 
 @Service
 @Transactional
@@ -32,19 +31,31 @@ public class InstitutionService {
 
     public PaginatedApiResponse<InstitutionResponse> findAll(InstitutionListParams params) {
 
-        List<Institution> institutions = institutionRepository.findAll();
+        Specification<Institution> spec = InstitutionSpecification.searchByKeyword(params.getSearch())
+                .and(InstitutionSpecification.hasName(params.getName()))
+                .and(InstitutionSpecification.hasLocation(params.getLocation()))
+                .and(InstitutionSpecification.hasStatus(params.getStatus()));
 
-        var institutionResponse =  institutions.stream()
+        int pageNum = calculatePageNumber(params.getPage());
+        int pageSize = calculatePageSize(params.getLimit());
+
+        var result = institutionRepository.findAll(
+                spec,
+                PageRequest.of(pageNum, pageSize, Sort.by("institutionId").descending())
+        );
+
+        var institutionResponse = result.getContent().stream()
                 .map(institution -> modelMapper.map(institution, InstitutionResponse.class))
                 .toList();
 
         return wrapInPaginatedResponse(
                 "SUCCESS",
+                (int) result.getTotalElements(),
                 institutionResponse,
-                10,
-                20,
-                5,
-                1
+                (int) result.getTotalElements(),
+                pageSize,
+                result.getTotalPages(),
+                pageNum
         );
     }
 
