@@ -23,6 +23,8 @@ public class InstitutionAccount {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer institutionAccountId;
 
+    private String name;
+
     private String label;
 
     @ManyToOne

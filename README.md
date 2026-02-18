@@ -5,7 +5,7 @@ A Spring Boot REST API for host-to-host financial institution integration.
 **Stack:** Java 17, Spring Boot 3.5.10, Apache Camel 4.17.0, PostgreSQL
 
 - Base API path: `http://localhost:8080/host2host/api/v1`
-- Swagger UI: `http://localhost:8080/host2host/api/v1/api-docs`
+- Swagger UI: `http://localhost:8080/host2host/api/swagger-ui/index.html#/`
 
 ---
 

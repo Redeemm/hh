@@ -45,7 +45,7 @@ public class Institution {
     private List<InstitutionProductService> institutionProductServices;
 
     @OneToOne(mappedBy = "institution", cascade = CascadeType.ALL)
-    private InstitutionCredentials credentials;
+    private InstitutionCredential credentials;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

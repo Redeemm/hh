@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @Table(name = "institution_credentials")
-public class InstitutionCredentials {
+public class InstitutionCredential {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +28,10 @@ public class InstitutionCredentials {
 
     private String apiKey;
 
-    private Boolean isApiKeyEnabled;
+    private Boolean isApiKeyEnabled = false;
+
+    @Builder.Default
+    private Boolean isPasswordReset = false;
 
     @OneToOne
     @JoinColumn(name = "institution_id")
@@ -40,6 +43,7 @@ public class InstitutionCredentials {
     @UpdateTimestamp
     private LocalDateTime lastUpdated;
 
+    @Version
     private Integer version;
 }
 
