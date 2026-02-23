@@ -49,18 +49,18 @@ public class AesEncryptionService {
 
     private SecretKeySpec toSecretKey(String base64Key) {
         byte[] keyBytes = Base64.getDecoder().decode(base64Key);
-        if (keyBytes.length != 32) {
+        if (keyBytes.length < 32) {
             throw new IllegalArgumentException(
-                    "AES-256 requires a 32-byte key; provided key decoded to " + keyBytes.length + " bytes.");
+                    "AES-256 requires at least 32-byte key; provided key decoded to " + keyBytes.length + " bytes.");
         }
         return new SecretKeySpec(keyBytes, "AES");
     }
 
     private GCMParameterSpec toGcmSpec(String base64Iv) {
         byte[] ivBytes = Base64.getDecoder().decode(base64Iv);
-        if (ivBytes.length != IV_LENGTH_BYTES) {
+        if (ivBytes.length < IV_LENGTH_BYTES) {
             throw new IllegalArgumentException(
-                    "GCM IV must be exactly 12 bytes; provided IV decoded to " + ivBytes.length + " bytes.");
+                    "GCM IV must be at least "+IV_LENGTH_BYTES+" bytes; provided IV decoded to " + ivBytes.length + " bytes.");
         }
         return new GCMParameterSpec(TAG_LENGTH_BITS, ivBytes);
     }

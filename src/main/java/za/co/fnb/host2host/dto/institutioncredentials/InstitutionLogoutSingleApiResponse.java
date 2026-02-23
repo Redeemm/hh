@@ -11,7 +11,7 @@ import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;
                   "statusMessage": "Success",
                   "serverTimestamp": "2026-02-23T10:30:00",
                   "data": {
-                    "message": "Logout successful"
+                    "message": "Refresh token revoked / Logout successful"
                   }
                 }
                 """

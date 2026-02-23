@@ -12,7 +12,5 @@ public class AddInstitutionProductServiceRequest {
 
     private Integer serviceId;
 
-    private Integer productId;
-
     private InstitutionProductServiceStatus status;
 }

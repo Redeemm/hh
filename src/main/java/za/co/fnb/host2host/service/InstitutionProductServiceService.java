@@ -15,11 +15,9 @@ import za.co.fnb.host2host.dto.institutionproductservice.InstitutionProductServi
 import za.co.fnb.host2host.dto.institutionproductservice.UpdateInstitutionProductServiceRequest;
 import za.co.fnb.host2host.model.Institution;
 import za.co.fnb.host2host.model.InstitutionProductService;
-import za.co.fnb.host2host.model.Product;
 import za.co.fnb.host2host.model.ProductService;
 import za.co.fnb.host2host.repository.InstitutionProductServiceRepository;
 import za.co.fnb.host2host.repository.InstitutionRepository;
-import za.co.fnb.host2host.repository.ProductRepository;
 import za.co.fnb.host2host.repository.ProductServiceRepository;
 import za.co.fnb.host2host.spec.InstitutionProductServiceSpecification;
 
@@ -33,7 +31,6 @@ public class InstitutionProductServiceService {
     private final InstitutionProductServiceRepository institutionProductServiceRepository;
     private final InstitutionRepository institutionRepository;
     private final ProductServiceRepository productServiceRepository;
-    private final ProductRepository productRepository;
     private final ModelMapper modelMapper;
 
     public List<InstitutionProductServiceResponse> findAll(InstitutionProductServiceListParams params) {
@@ -68,13 +65,9 @@ public class InstitutionProductServiceService {
         ProductService productService = productServiceRepository.findById(request.getServiceId())
                 .orElseThrow(() -> new RuntimeException("ProductService not found with id: " + request.getServiceId()));
 
-        Product product = productRepository.findById(request.getProductId())
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + request.getProductId()));
-
         InstitutionProductService institutionProductService = InstitutionProductService.builder()
                 .institution(institution)
                 .service(productService)
-                .product(product)
                 .status(request.getStatus())
                 .build();
 
@@ -95,11 +88,6 @@ public class InstitutionProductServiceService {
             ProductService productService = productServiceRepository.findById(request.getServiceId())
                     .orElseThrow(() -> new RuntimeException("ProductService not found with id: " + request.getServiceId()));
             institutionProductService.setService(productService);
-        }
-        if (request.getProductId() != null) {
-            Product product = productRepository.findById(request.getProductId())
-                    .orElseThrow(() -> new RuntimeException("Product not found with id: " + request.getProductId()));
-            institutionProductService.setProduct(product);
         }
         if (request.getStatus() != null) {
             institutionProductService.setStatus(request.getStatus());

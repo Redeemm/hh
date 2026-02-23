@@ -24,10 +24,6 @@ import java.util.List;
                         "serviceId": 1,
                         "name": "Payment Service"
                       },
-                      "product": {
-                        "productId": 1,
-                        "name": "Savings Account"
-                      },
                       "status": "ENABLED",
                       "createdAt": "2026-01-15T08:00:00",
                       "lastUpdated": "2026-02-10T14:20:00"

@@ -109,6 +109,7 @@ public class InstitutionCredentialsRoute extends RoutesTemplate {
                     .id("revokeInstitutionRefreshToken")
                     .description("Admin: forcefully revoke the refresh token for an institution in the event of a security breach")
                     .param().name("institutionId").type(RestParamType.path).dataType("integer").required(true).description("Institution ID").endParam()
+                    .consumes(MediaType.ALL_VALUE)
                     .outType(InstitutionLogoutSingleApiResponse.class)
                     .to("direct:revokeInstitutionRefreshToken");
 
