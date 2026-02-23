@@ -28,6 +28,7 @@ public class InstitutionCredential {
 
     private String apiKey;
 
+    @Builder.Default
     private Boolean isApiKeyEnabled = false;
 
     @Builder.Default

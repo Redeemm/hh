@@ -17,7 +17,7 @@ public class InstitutionTokenResponse {
 
     private Integer institutionId;
 
-    private Date expiresAt;
+    private Date accessTokenExpiresAt;
 
     private String refreshToken;
 

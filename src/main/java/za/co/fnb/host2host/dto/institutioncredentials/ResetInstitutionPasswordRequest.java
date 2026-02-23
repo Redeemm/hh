@@ -8,6 +8,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ResetInstitutionPasswordRequest {
 
+    @NotBlank(message = "username is required")
+    private String username;
+
     @NotBlank(message = "confirmNewPassword must be provided")
     private String confirmNewPassword;
 

@@ -8,10 +8,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import za.co.fnb.camp.security.utils.JwtUtil;
 import za.co.fnb.host2host.crypto.AesEncryptionService;
+import za.co.fnb.host2host.dto.institutioncredentials.GenerateApiKeyRequest;
 import za.co.fnb.host2host.dto.institutioncredentials.GenerateApiKeyResponse;
+import za.co.fnb.host2host.dto.institutioncredentials.SetApiKeyStatusRequest;
 import za.co.fnb.host2host.dto.institutioncredentials.InstitutionCredentialsResponse;
 import za.co.fnb.host2host.dto.institutioncredentials.InstitutionLoginRequest;
 import za.co.fnb.host2host.dto.institutioncredentials.InstitutionLogoutResponse;
+import za.co.fnb.host2host.dto.institutioncredentials.InstitutionPlainCredentialsResponse;
 import za.co.fnb.host2host.dto.institutioncredentials.InstitutionTokenResponse;
 import za.co.fnb.host2host.dto.institutioncredentials.LogoutRequest;
 import za.co.fnb.host2host.dto.institutioncredentials.RefreshTokenRequest;
@@ -48,6 +51,8 @@ public class InstitutionCredentialsService {
     private final String passwordIv;
     private final String apiKeyKey;
     private final String apiKeyIv;
+    private final String refreshTokenKey;
+    private final String refreshTokenIv;
     private final int jwtExpiryMinutes;
     private final int refreshTokenExpiryDays;
 
@@ -57,10 +62,12 @@ public class InstitutionCredentialsService {
             AesEncryptionService aesEncryptionService,
             JwtUtil jwtUtil,
             ModelMapper modelMapper,
-            @Value("${encryption.aes.secret-key}") String passwordKey,
-            @Value("${encryption.aes.iv}") String passwordIv,
+            @Value("${encryption.aes.password.secret-key}") String passwordKey,
+            @Value("${encryption.aes.password.iv}") String passwordIv,
             @Value("${encryption.aes.api-key.secret-key}") String apiKeyKey,
             @Value("${encryption.aes.api-key.iv}") String apiKeyIv,
+            @Value("${encryption.aes.refresh-token.secret-key}") String refreshTokenKey,
+            @Value("${encryption.aes.refresh-token.iv}") String refreshTokenIv,
             @Value("${jwt.expiry.minutes:60}") int jwtExpiryMinutes,
             @Value("${jwt.refresh-token.expiry.days:7}") int refreshTokenExpiryDays) {
 
@@ -73,14 +80,24 @@ public class InstitutionCredentialsService {
         this.passwordIv = passwordIv;
         this.apiKeyKey = apiKeyKey;
         this.apiKeyIv = apiKeyIv;
+        this.refreshTokenKey = refreshTokenKey;
+        this.refreshTokenIv = refreshTokenIv;
         this.jwtExpiryMinutes = jwtExpiryMinutes;
         this.refreshTokenExpiryDays = refreshTokenExpiryDays;
     }
 
     public InstitutionCredentialsResponse setUsername(Integer institutionId, SetInstitutionUserNameRequest request) {
 
+        // check if institution exists
         Institution institution = institutionRepository.findById(institutionId)
                 .orElseThrow(() -> new EntityNotFoundException("Institution not found with id: " + institutionId));
+
+        //check if username is already taken by a different institution
+        institutionCredentialsRepository.findByUsername(request.getUsername()).ifPresent(conflict -> {
+            if (!conflict.getInstitution().getInstitutionId().equals(institutionId)) {
+                throw new ServiceException("Username '" + request.getUsername() + "' is already in use");
+            }
+        });
 
         var existing = institutionCredentialsRepository.findByInstitution_InstitutionId(institutionId);
 
@@ -105,12 +122,12 @@ public class InstitutionCredentialsService {
         return modelMapper.map(saved, InstitutionCredentialsResponse.class);
     }
 
-    public InstitutionCredentialsResponse resetPassword(Integer institutionId, ResetInstitutionPasswordRequest request) {
+    public InstitutionCredentialsResponse resetPassword(ResetInstitutionPasswordRequest request) {
 
         InstitutionCredential credentials = institutionCredentialsRepository
-                .findByInstitution_InstitutionId(institutionId)
+                .findByUsername(request.getUsername())
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "No credentials found for institution id: " + institutionId));
+                        "No credentials found for username: " + request.getUsername()));
 
         String storedPlainPassword = aesEncryptionService.decrypt(credentials.getPassword(), passwordKey, passwordIv);
         if (!storedPlainPassword.equals(request.getOldPassword())) {
@@ -126,6 +143,21 @@ public class InstitutionCredentialsService {
 
         var saved = institutionCredentialsRepository.save(credentials);
         return modelMapper.map(saved, InstitutionCredentialsResponse.class);
+    }
+
+    //TODO("Temporal endpoint for testing purposes, should be removed in prod")
+    public InstitutionPlainCredentialsResponse getCredentials(Integer institutionId) {
+
+        InstitutionCredential credentials = institutionCredentialsRepository
+                .findByInstitution_InstitutionId(institutionId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No credentials found for institution id: " + institutionId));
+
+        String plainPassword = aesEncryptionService.decrypt(credentials.getPassword(), passwordKey, passwordIv);
+
+        InstitutionPlainCredentialsResponse response = modelMapper.map(credentials, InstitutionPlainCredentialsResponse.class);
+        response.setPassword(plainPassword);
+        return response;
     }
 
     public GenerateApiKeyResponse getApiKey(Integer institutionId) {
@@ -146,23 +178,39 @@ public class InstitutionCredentialsService {
         return response;
     }
 
-    public GenerateApiKeyResponse generateApiKey(Integer institutionId) {
+    public GenerateApiKeyResponse generateApiKey(GenerateApiKeyRequest request) {
 
         InstitutionCredential credentials = institutionCredentialsRepository
-                .findByInstitution_InstitutionId(institutionId)
+                .findByUsername(request.getUsername())
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "No credentials found for institution id: " + institutionId));
+                        "No credentials found for username: " + request.getUsername()));
 
         String plainApiKey = generateRandomApiKey();
 
         credentials.setApiKey(aesEncryptionService.encrypt(plainApiKey, apiKeyKey, apiKeyIv));
-        credentials.setIsApiKeyEnabled(true);
 
         var saved = institutionCredentialsRepository.save(credentials);
 
         GenerateApiKeyResponse response = modelMapper.map(saved, GenerateApiKeyResponse.class);
         response.setApiKey(plainApiKey);
         return response;
+    }
+
+    public GenerateApiKeyResponse setApiKeyStatus(SetApiKeyStatusRequest request) {
+
+        InstitutionCredential credentials = institutionCredentialsRepository
+                .findByUsername(request.getUsername())
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No credentials found for username: " + request.getUsername()));
+
+        if (credentials.getApiKey() == null) {
+            throw new ServiceException("No API key exists for username: " + request.getUsername() + ". Generate one first.");
+        }
+
+        credentials.setIsApiKeyEnabled(request.getEnabled());
+        var saved = institutionCredentialsRepository.save(credentials);
+
+        return modelMapper.map(saved, GenerateApiKeyResponse.class);
     }
 
     public InstitutionTokenResponse generateToken(InstitutionLoginRequest request) {
@@ -187,7 +235,7 @@ public class InstitutionCredentialsService {
 
         String plainRefreshToken = generateRefreshToken();
         Date refreshExpiresAt = new Date(System.currentTimeMillis() + (long) refreshTokenExpiryDays * 86400 * 1000);
-        credentials.setRefreshToken(aesEncryptionService.encrypt(plainRefreshToken, passwordKey, passwordIv));
+        credentials.setRefreshToken(aesEncryptionService.encrypt(plainRefreshToken, refreshTokenKey, refreshTokenIv));
         credentials.setRefreshTokenExpiresAt(refreshExpiresAt.toInstant()
                 .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime());
         institutionCredentialsRepository.save(credentials);
@@ -200,38 +248,55 @@ public class InstitutionCredentialsService {
 
     public InstitutionTokenResponse refreshToken(RefreshTokenRequest request) {
 
+        // check if credentials exist for an institution
         InstitutionCredential credentials = institutionCredentialsRepository
                 .findByUsername(request.getUsername())
                 .orElseThrow(() -> new EntityNotFoundException(
                         "No credentials found for username: " + request.getUsername()));
 
+        // check if refresh token exists and has not expired
         if (credentials.getRefreshToken() == null || credentials.getRefreshTokenExpiresAt() == null
                 || credentials.getRefreshTokenExpiresAt().isBefore(LocalDateTime.now())) {
             throw new ServiceException("Refresh token expired or not found");
         }
 
-        String storedPlainRefreshToken = aesEncryptionService.decrypt(credentials.getRefreshToken(), passwordKey, passwordIv);
+        // check validity of refresh token
+        String storedPlainRefreshToken = aesEncryptionService.decrypt(credentials.getRefreshToken(), refreshTokenKey, refreshTokenIv);
         if (!storedPlainRefreshToken.equals(request.getRefreshToken())) {
             throw new ServiceException("Invalid refresh token");
         }
-
-        Date expiresAt = new Date(System.currentTimeMillis() + (long) jwtExpiryMinutes * 60 * 1000);
 
         Map<String, Object> claims = new HashMap<>();
         claims.put("institutionId", credentials.getInstitution().getInstitutionId());
         claims.put("isApiKeyEnabled", credentials.getIsApiKeyEnabled());
 
-        String token = jwtUtil.generateToken(claims, credentials.getUsername(), expiresAt);
+        Date accessTokenExpiry = new Date(System.currentTimeMillis() + (long) jwtExpiryMinutes * 60 * 1000);
+
+        String newAccessToken = jwtUtil.generateToken(claims, credentials.getUsername(), accessTokenExpiry);
 
         String plainRefreshToken = generateRefreshToken();
         Date refreshExpiresAt = new Date(System.currentTimeMillis() + (long) refreshTokenExpiryDays * 86400 * 1000);
-        credentials.setRefreshToken(aesEncryptionService.encrypt(plainRefreshToken, passwordKey, passwordIv));
+        credentials.setRefreshToken(aesEncryptionService.encrypt(plainRefreshToken, refreshTokenKey, refreshTokenIv));
         credentials.setRefreshTokenExpiresAt(refreshExpiresAt.toInstant()
                 .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime());
         institutionCredentialsRepository.save(credentials);
 
-        return new InstitutionTokenResponse(token, credentials.getUsername(),
-                credentials.getInstitution().getInstitutionId(), expiresAt, plainRefreshToken, refreshExpiresAt);
+        return new InstitutionTokenResponse(newAccessToken, credentials.getUsername(),
+                credentials.getInstitution().getInstitutionId(), accessTokenExpiry, plainRefreshToken, refreshExpiresAt);
+    }
+
+    public InstitutionLogoutResponse revokeRefreshToken(Integer institutionId) {
+
+        InstitutionCredential credentials = institutionCredentialsRepository
+                .findByInstitution_InstitutionId(institutionId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No credentials found for institution id: " + institutionId));
+
+        credentials.setRefreshToken(null);
+        credentials.setRefreshTokenExpiresAt(null);
+        institutionCredentialsRepository.save(credentials);
+
+        return new InstitutionLogoutResponse("Refresh token revoked successfully");
     }
 
     public InstitutionLogoutResponse logout(LogoutRequest request) {
