@@ -36,6 +36,8 @@ public class Audit {
 
     private String userId;
 
+    private Integer institutionId;
+
     private String userAgent;
 
     private String requestUrl;

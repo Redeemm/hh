@@ -16,6 +16,8 @@ public class InstitutionResponse {
 
     private String name;
 
+    private String location;
+
     private InstitutionStatus status;
 
     private LocalDateTime createdAt;

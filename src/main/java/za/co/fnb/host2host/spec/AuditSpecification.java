@@ -38,6 +38,11 @@ public class AuditSpecification {
                 userId == null ? null : criteriaBuilder.equal(root.get("userId"), userId);
     }
 
+    public static Specification<Audit> hasInstitutionId(Integer institutionId) {
+        return (root, query, criteriaBuilder) ->
+                institutionId == null ? null : criteriaBuilder.equal(root.get("institutionId"), institutionId);
+    }
+
     public static Specification<Audit> hasStatus(String status) {
         return (root, query, criteriaBuilder) ->
                 status == null ? null : criteriaBuilder.equal(root.get("status"), status);

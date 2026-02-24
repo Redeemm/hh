@@ -2,7 +2,6 @@ package za.co.fnb.host2host.dto.audit;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;
-import za.co.fnb.host2host.model.Audit;
 
 @Schema(
         description = "API Response for single Audit operation",
@@ -29,5 +28,5 @@ import za.co.fnb.host2host.model.Audit;
                 }
                 """
 )
-public class AuditSingleApiResponse extends ApiResponse<Audit> {
+public class AuditSingleApiResponse extends ApiResponse<AuditResponse> {
 }
