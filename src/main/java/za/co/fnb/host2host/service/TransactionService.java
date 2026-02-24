@@ -24,8 +24,8 @@ public class TransactionService {
     private final TransactionBeneficiaryRepository transactionBeneficiaryRepository;
     private final ModelMapper modelMapper;
 
-    public List<Transaction> findAll() {
-        return transactionRepository.findAll().stream().map(t -> modelMapper.map(t, Transaction.class)).toList();
+    public List<TransactionResponse> findAll() {
+        return transactionRepository.findAll().stream().map(t -> modelMapper.map(t, TransactionResponse.class)).toList();
     }
 
     public TransactionResponse save(AddTransactionRequest request) {
@@ -50,7 +50,7 @@ public class TransactionService {
                                 TransactionBeneficiary beneficiary =
                                         modelMapper.map(bReq, TransactionBeneficiary.class);
 
-                                beneficiary.setTransaction(transaction); // VERY IMPORTANT
+                                beneficiary.setTransaction(transaction);
                                 return beneficiary;
                             })
                             .toList();

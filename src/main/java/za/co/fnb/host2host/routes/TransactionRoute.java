@@ -25,7 +25,7 @@ public class TransactionRoute extends RoutesTemplate {
 
     @Override
     public void configure() throws Exception {
-//        super.configure();
+        super.configure();
 
         rest("Transactions")
                 .description("Transaction Management Endpoint")
@@ -69,7 +69,7 @@ public class TransactionRoute extends RoutesTemplate {
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 
-        from("direct:get-TransactionById")
+        from("direct:getTransactionById")
                 .routeId("getTransactionByIdRoute")
                 .process(exchange -> auditProcessor.startAudit(exchange, "Get Transaction By ID", page))
                 .bean(transactionService, "getById(${header.id})")

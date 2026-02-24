@@ -8,10 +8,7 @@ import za.co.fnb.host2host.dto.TransactionBeneficiary.AddTransactionBeneficiaryR
 import za.co.fnb.host2host.dto.TransactionBeneficiary.TransactionBeneficiarySingleApiResponse;
 import za.co.fnb.host2host.dto.TransactionBeneficiary.UpdateTransactionBeneficiaryRequest;
 import za.co.fnb.host2host.processor.ApiResponseWrapperProcessor;
-import za.co.fnb.host2host.dto.Transaction.AddTransactionRequest;
 import za.co.fnb.host2host.dto.Transaction.TransactionApiResponse;
-import za.co.fnb.host2host.dto.Transaction.TransactionSingleApiResponse;
-import za.co.fnb.host2host.dto.Transaction.UpdateTransactionRequest;
 import za.co.fnb.host2host.processor.AuditProcessor;
 import za.co.fnb.host2host.service.TransactionBeneficiaryService;
 
@@ -46,9 +43,9 @@ public class TransactionBeneficiaryRoute extends RoutesTemplate {
                 .description("Retrieve a transaction Beneficiary by ID")
                 .param().name("id").type(RestParamType.path).dataType("string").required(true).endParam()
                 .outType(TransactionBeneficiarySingleApiResponse.class)
-                .to("direct:getTransactionById")
+                .to("direct:getTransactionBeneficiaryById")
 
-                .post("/add")
+                .post("/add/{transactionId}")
                 .id("createTransactionBeneficiary")
                 .description("Create a new transaction Beneficiary")
                 .type(AddTransactionBeneficiaryRequest.class)
@@ -82,11 +79,11 @@ public class TransactionBeneficiaryRoute extends RoutesTemplate {
                 .routeId("createTransactionBeneficiaryRoute")
                 .process(exchange -> auditProcessor.startAudit(exchange, "Create TransactionBeneficiary", page))
                 .to("bean-validator://addProductValidator")
-                .bean(transactionBeneficiaryService, "save")
+                .bean(transactionBeneficiaryService, "save(${header.transactionId}, ${body})")
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 
-        from("direct:updateTransaction")
+        from("direct:updateTransactionBeneficiary")
                 .routeId("updateTransactionBeneficiaryRoute")
                 .process(exchange -> auditProcessor.startAudit(exchange, "Update TransactionBeneficiary", page))
                 .bean(transactionBeneficiaryService, "update(${header.id}, ${body})")

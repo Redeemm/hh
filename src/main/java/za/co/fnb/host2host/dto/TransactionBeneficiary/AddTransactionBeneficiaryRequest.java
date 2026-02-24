@@ -13,8 +13,8 @@ import java.util.UUID;
 @Schema(description = "Request payload for creating a Transaction Beneficiary")
 public class AddTransactionBeneficiaryRequest {
 
-    @NotBlank(message = "TransactionalId is required")
-    private UUID transactionId;
+//    @NotBlank(message = "TransactionalId is required")
+//    private UUID transactionId;
     @NotBlank
     private String benAccountNo;
 

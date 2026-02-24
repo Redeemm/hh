@@ -26,9 +26,6 @@ public class TransactionBeneficiaryService {
     private final TransactionRepository transactionRepository;
     private final ModelMapper modelMapper;
 
-    /* =====================================
-                GET ALL
-       ===================================== */
     public List<TransactionBeneficiaryResponse> findAll() {
         return transactionBeneficiaryRepository.findAll()
                 .stream()
@@ -36,15 +33,12 @@ public class TransactionBeneficiaryService {
                 .toList();
     }
 
-    /* =====================================
-                CREATE BENEFICIARY
-       ===================================== */
-    public TransactionBeneficiaryResponse save(AddTransactionBeneficiaryRequest request) {
+    public TransactionBeneficiaryResponse save(UUID transactionId, AddTransactionBeneficiaryRequest request) {
 
-        Transaction transaction = transactionRepository.findById(request.getTransactionId())
+        Transaction transaction = transactionRepository.findById(transactionId)
                 .orElseThrow(() ->
                         new EntityNotFoundException("Transaction not found with id: "
-                                + request.getTransactionId()));
+                                + transactionId));
 
         TransactionBeneficiary beneficiary = TransactionBeneficiary.builder()
                 .benAccountNo(request.getBenAccountNo())
@@ -64,9 +58,6 @@ public class TransactionBeneficiaryService {
         return modelMapper.map(saved, TransactionBeneficiaryResponse.class);
     }
 
-    /* =====================================
-                UPDATE
-       ===================================== */
     public TransactionBeneficiaryResponse update(UUID id,
                                                  UpdateTransactionBeneficiaryRequest request) {
 
@@ -103,24 +94,15 @@ public class TransactionBeneficiaryService {
                 TransactionBeneficiaryResponse.class);
     }
 
-    /* =====================================
-                DELETE
-       ===================================== */
     public void deleteById(UUID id) {
         transactionBeneficiaryRepository.deleteById(id);
     }
 
-    /* =====================================
-                GET ONE
-       ===================================== */
     public TransactionBeneficiaryResponse getById(UUID id) {
         return modelMapper.map(this.get(id),
                 TransactionBeneficiaryResponse.class);
     }
 
-    /* =====================================
-                GET BY TRANSACTION
-       ===================================== */
     public List<TransactionBeneficiaryResponse> getByTransaction(UUID transactionId) {
 
         return transactionBeneficiaryRepository
@@ -131,9 +113,6 @@ public class TransactionBeneficiaryService {
                 .toList();
     }
 
-    /* =====================================
-                INTERNAL GET
-       ===================================== */
     private TransactionBeneficiary get(UUID id) {
         return transactionBeneficiaryRepository.findById(id)
                 .orElseThrow(() ->

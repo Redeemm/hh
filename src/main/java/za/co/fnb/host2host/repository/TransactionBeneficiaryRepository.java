@@ -10,6 +10,6 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public interface TransactionBeneficiaryRepository extends JpaRepository<TransactionBeneficiary, UUID>, JpaSpecificationExecutor<Transaction> {
+public interface TransactionBeneficiaryRepository extends JpaRepository<TransactionBeneficiary, UUID>, JpaSpecificationExecutor<TransactionBeneficiary> {
     List<TransactionBeneficiary> findByTransactionTransactionId(UUID transactionId);
 }
