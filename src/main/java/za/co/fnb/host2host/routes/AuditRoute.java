@@ -45,6 +45,7 @@ public class AuditRoute extends RoutesTemplate {
                     .param().name("action").type(RestParamType.query).dataType("string").required(false).description("Filter by action").endParam()
                     .param().name("pageName").type(RestParamType.query).dataType("string").required(false).description("Filter by page name").endParam()
                     .param().name("userId").type(RestParamType.query).dataType("string").required(false).description("Filter by user ID").endParam()
+                    .param().name("institutionId").type(RestParamType.query).dataType("integer").required(false).description("Filter by institutionId").endParam()
                     .param().name("status").type(RestParamType.query).dataType("string").required(false).description("Filter by status (SUCCESS, FAILED)").endParam()
                     .param().name("xRequestId").type(RestParamType.query).dataType("string").required(false).description("Filter by X-Request-ID").endParam()
                     .param().name("userIp").type(RestParamType.query).dataType("string").required(false).description("Filter by user IP address").endParam()
@@ -64,8 +65,6 @@ public class AuditRoute extends RoutesTemplate {
         from("direct:getAllAudits")
                 .routeId("getAllAuditsRoute")
                 .process(exchange -> {
-                    auditProcessor.startAudit(exchange, "Get All Audits", page);
-                    // Build params from query parameters
                     var params = new za.co.fnb.host2host.dto.audit.AuditListParams();
                     params.setPage(exchange.getIn().getHeader("page", Integer.class));
                     params.setLimit(exchange.getIn().getHeader("limit", Integer.class));
@@ -78,8 +77,8 @@ public class AuditRoute extends RoutesTemplate {
                     params.setStatus(exchange.getIn().getHeader("status", String.class));
                     params.setXRequestId(exchange.getIn().getHeader("xRequestId", String.class));
                     params.setUserIp(exchange.getIn().getHeader("userIp", String.class));
+                    params.setInstitutionId(exchange.getIn().getHeader("institutionId", Integer.class));
 
-                    // Parse date parameters
                     String startDateStr = exchange.getIn().getHeader("startDate", String.class);
                     String endDateStr = exchange.getIn().getHeader("endDate", String.class);
                     if (startDateStr != null) {
@@ -91,30 +90,17 @@ public class AuditRoute extends RoutesTemplate {
 
                     exchange.getIn().setBody(params);
                 })
-                .bean(auditService, "findAll(${body})")
-                .process(apiResponseWrapperProcessor)
-                .process(auditProcessor::completeAudit);
+                .bean(auditService, "list(${body})")
+                .process(apiResponseWrapperProcessor);
 
         from("direct:getAuditById")
                 .routeId("getAuditByIdRoute")
                 .process(exchange -> {
-                    auditProcessor.startAudit(exchange, "Get Audit By ID", page);
-                    // Parse UUID from path parameter
                     String idStr = exchange.getIn().getHeader("id", String.class);
                     UUID id = UUID.fromString(idStr);
                     exchange.getIn().setHeader("auditId", id);
                 })
                 .bean(auditService, "findById(${header.auditId})")
-                .process(exchange -> {
-                    // Extract Optional result
-                    java.util.Optional<?> optional = exchange.getIn().getBody(java.util.Optional.class);
-                    if (optional.isPresent()) {
-                        exchange.getIn().setBody(optional.get());
-                    } else {
-                        throw new jakarta.persistence.EntityNotFoundException("Audit not found with id: " + exchange.getIn().getHeader("id"));
-                    }
-                })
-                .process(apiResponseWrapperProcessor)
-                .process(auditProcessor::completeAudit);
+                .process(apiResponseWrapperProcessor);
     }
 }

@@ -5,7 +5,8 @@ import org.apache.camel.model.rest.RestParamType;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import za.co.fnb.host2host.dto.product.AddProductRequest;
-import za.co.fnb.host2host.dto.product.ProductApiResponse;
+import za.co.fnb.host2host.dto.product.ProductListParams;
+import za.co.fnb.host2host.dto.product.ProductPaginatedApiResponse;
 import za.co.fnb.host2host.dto.product.ProductSingleApiResponse;
 import za.co.fnb.host2host.dto.product.UpdateProductRequest;
 import za.co.fnb.host2host.processor.ApiResponseWrapperProcessor;
@@ -34,8 +35,15 @@ public class ProductRoute extends RoutesTemplate {
 
                 .get("/index")
                     .id("getAllProducts")
-                    .description("Retrieve all products")
-                    .outType(ProductApiResponse.class)
+                    .description("Retrieve all products with optional filtering")
+                    .param().name("page").type(RestParamType.query).dataType("integer").description("Page number (0-indexed)").required(false).endParam()
+                    .param().name("limit").type(RestParamType.query).dataType("integer").description("Number of items per page").required(false).endParam()
+                    .param().name("search").type(RestParamType.query).dataType("string").description("Search by name or code").required(false).endParam()
+                    .param().name("name").type(RestParamType.query).dataType("string").description("Filter by name (partial match)").required(false).endParam()
+                    .param().name("code").type(RestParamType.query).dataType("string").description("Filter by code (partial match)").required(false).endParam()
+                    .param().name("status").type(RestParamType.query).dataType("string").description("Filter by status (ENABLED/DISABLED)").required(false).endParam()
+                    .param().name("typeId").type(RestParamType.query).dataType("integer").description("Filter by product type ID").required(false).endParam()
+                    .outType(ProductPaginatedApiResponse.class)
                     .to("direct:getAllProducts")
 
                 .get("/view/{id}")
@@ -63,8 +71,20 @@ public class ProductRoute extends RoutesTemplate {
 
         from("direct:getAllProducts")
                 .routeId("getAllProductsRoute")
-                .process(exchange -> auditProcessor.startAudit(exchange, "Get All Products", page))
-                .bean(productService, "findAll")
+                .process(exchange -> {
+                    auditProcessor.startAudit(exchange, "Get All Products", page);
+
+                    var params = new ProductListParams();
+                    params.setPage(exchange.getIn().getHeader("page", Integer.class));
+                    params.setLimit(exchange.getIn().getHeader("limit", Integer.class));
+                    params.setSearch(exchange.getIn().getHeader("search", String.class));
+                    params.setName(exchange.getIn().getHeader("name", String.class));
+                    params.setCode(exchange.getIn().getHeader("code", String.class));
+                    params.setStatus(exchange.getIn().getHeader("status", za.co.fnb.host2host.enums.ProductStatus.class));
+                    params.setTypeId(exchange.getIn().getHeader("typeId", Integer.class));
+                    exchange.getIn().setBody(params);
+                })
+                .bean(productService, "list(${body})")
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 

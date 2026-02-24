@@ -25,6 +25,8 @@ public class AuditListParams {
 
     private String userId;
 
+    private Integer institutionId;
+
     private String status;
 
     private String xRequestId;

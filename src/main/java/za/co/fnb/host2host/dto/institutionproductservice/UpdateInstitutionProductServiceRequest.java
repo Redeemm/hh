@@ -10,7 +10,5 @@ public class UpdateInstitutionProductServiceRequest {
 
     private Integer serviceId;
 
-    private Integer productId;
-
     private InstitutionProductServiceStatus status;
 }

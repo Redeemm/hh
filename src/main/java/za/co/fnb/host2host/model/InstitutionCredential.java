@@ -28,6 +28,7 @@ public class InstitutionCredential {
 
     private String apiKey;
 
+    @Builder.Default
     private Boolean isApiKeyEnabled = false;
 
     @Builder.Default
@@ -36,6 +37,10 @@ public class InstitutionCredential {
     @OneToOne
     @JoinColumn(name = "institution_id")
     private Institution institution;
+
+    private String refreshToken;
+
+    private LocalDateTime refreshTokenExpiresAt;
 
     @CreationTimestamp
     private LocalDateTime createdAt;

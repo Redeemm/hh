@@ -4,8 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.apache.camel.model.rest.RestParamType;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;
-import za.co.fnb.host2host.dto.audit.AuditResponse;
 import za.co.fnb.host2host.dto.userRole.AddUserRoleRequest;
 import za.co.fnb.host2host.dto.userRole.UserRoleApiResponse;
 import za.co.fnb.host2host.dto.userRole.UserRoleSingleApiResponse;

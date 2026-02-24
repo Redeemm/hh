@@ -11,4 +11,6 @@ import java.util.Optional;
 public interface InstitutionCredentialsRepository extends JpaRepository<InstitutionCredential, Integer>, JpaSpecificationExecutor<InstitutionCredential> {
 
     Optional<InstitutionCredential> findByInstitution_InstitutionId(Integer institutionId);
+
+    Optional<InstitutionCredential> findByUsername(String username);
 }

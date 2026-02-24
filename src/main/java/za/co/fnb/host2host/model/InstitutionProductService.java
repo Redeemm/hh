@@ -32,10 +32,6 @@ public class InstitutionProductService {
     @JoinColumn(name = "service_id")
     private ProductService service;
 
-    @ManyToOne
-    @JoinColumn(name = "product_id")
-    private Product product;
-
     @OneToMany(mappedBy = "institutionProductService", cascade = CascadeType.ALL)
     private List<InstitutionProductServiceLimit> limit;
 

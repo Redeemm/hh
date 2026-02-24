@@ -18,7 +18,7 @@ public class InstitutionProductServiceSpecification {
 
     public static Specification<InstitutionProductService> hasProductId(Integer productId) {
         return (root, query, criteriaBuilder) ->
-                productId == null ? null : criteriaBuilder.equal(root.get("product").get("productId"), productId);
+                productId == null ? null : criteriaBuilder.equal(root.get("service").get("product").get("productId"), productId);
     }
 
     public static Specification<InstitutionProductService> hasStatus(InstitutionProductServiceStatus status) {
