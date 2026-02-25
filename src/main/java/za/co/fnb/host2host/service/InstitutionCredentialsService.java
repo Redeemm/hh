@@ -167,8 +167,8 @@ public class InstitutionCredentialsService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "No credentials found for institution id: " + institutionId));
 
-        if (credentials.getApiKey() == null || !Boolean.TRUE.equals(credentials.getIsApiKeyEnabled())) {
-            throw new ServiceException("No active API key found for institution id: " + institutionId);
+        if (credentials.getApiKey() == null ) {
+            throw new ServiceException("No API key found for institution id: " + institutionId);
         }
 
         String plainApiKey = aesEncryptionService.decrypt(credentials.getApiKey(), apiKeyKey, apiKeyIv);
@@ -236,8 +236,8 @@ public class InstitutionCredentialsService {
         String plainRefreshToken = generateRefreshToken();
         Date refreshExpiresAt = new Date(System.currentTimeMillis() + (long) refreshTokenExpiryDays * 86400 * 1000);
         credentials.setRefreshToken(aesEncryptionService.encrypt(plainRefreshToken, refreshTokenKey, refreshTokenIv));
-        credentials.setRefreshTokenExpiresAt(refreshExpiresAt.toInstant()
-                .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime());
+//        credentials.setRefreshTokenExpiresAt(refreshExpiresAt.toInstant()
+//                .atZone(java.time.ZoneId.systemDefault()).toLocalDateTime());
         institutionCredentialsRepository.save(credentials);
 
         InstitutionTokenResponse response = new InstitutionTokenResponse(token, credentials.getUsername(),
