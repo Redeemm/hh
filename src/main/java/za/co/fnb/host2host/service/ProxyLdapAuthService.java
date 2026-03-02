@@ -32,8 +32,6 @@ public class ProxyLdapAuthService {
     private String srcApp;
 
     public ProxyApiResponse proxyV3SearchAuthenticate2FA(AuthenticationRequest request){
-
-
         var proxyRequest = ProxySearchAuthenticate2FARequest.builder()
                 .appName(srcApp)
                 .userId(request.getFnumber())
@@ -68,7 +66,6 @@ public class ProxyLdapAuthService {
     }
 
     private ProxyApiResponseWithToken generateUserToken( ProxyApiResponse proxyApiResponse){
-
         String fNumber = proxyApiResponse.getMetaData().getUserId();
 
         Date expiryDate = new Date(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(60) );
