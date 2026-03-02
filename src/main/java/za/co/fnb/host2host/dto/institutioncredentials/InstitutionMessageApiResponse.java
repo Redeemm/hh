@@ -11,10 +11,10 @@ import za.co.fnb.camp.core.dto.apiresponse.ApiResponse;
                   "statusMessage": "Success",
                   "serverTimestamp": "2026-02-23T10:30:00",
                   "data": {
-                    "message": "Refresh token revoked / Logout successful"
+                    "message": "Operation successful"
                   }
                 }
                 """
 )
-public class InstitutionLogoutSingleApiResponse extends ApiResponse<InstitutionLogoutResponse> {
+public class InstitutionMessageApiResponse extends ApiResponse<InstitutionLogoutResponse> {
 }

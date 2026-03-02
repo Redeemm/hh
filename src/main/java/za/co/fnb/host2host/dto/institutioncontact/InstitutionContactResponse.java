@@ -4,7 +4,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import za.co.fnb.host2host.dto.institution.InstitutionResponse;
 import za.co.fnb.host2host.enums.InstitutionContactType;
-import za.co.fnb.host2host.model.Institution;
 
 import java.time.LocalDateTime;
 
@@ -14,7 +13,7 @@ public class InstitutionContactResponse {
 
     private Integer institutionContactId;
 
-    private InstitutionResponse institution;
+    private Integer institutionId;
 
     private InstitutionContactType type;
 
