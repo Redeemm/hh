@@ -1,4 +1,4 @@
-package za.co.fnb.host2host.integration.mail.dto;
+package za.co.fnb.host2host.integration.mail;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,7 +11,7 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class EmailSendDTO implements Serializable {
+public class SendEmailRequest implements Serializable {
 
     private String clientKey;
     private String toEmail;

@@ -1,9 +1,10 @@
-package za.co.fnb.host2host.integration.mail;
+package za.co.fnb.host2host.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import za.co.fnb.host2host.integration.mail.dto.EmailSendDTO;
+import za.co.fnb.host2host.integration.mail.EmailClient;
+import za.co.fnb.host2host.integration.mail.SendEmailRequest;
 
 @Service
 @RequiredArgsConstructor
@@ -13,7 +14,7 @@ public class EmailService {
 
     @Async
     public void sendInstitutionCredentials(String toEmail, String username, String password, String apiKey) {
-        EmailSendDTO dto = EmailSendDTO.builder()
+        SendEmailRequest dto = SendEmailRequest.builder()
                 .toEmail(toEmail)
                 .subject("Your Institution Access Credentials")
                 .body("""

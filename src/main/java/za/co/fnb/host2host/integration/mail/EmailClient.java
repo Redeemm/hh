@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.netty.http.client.HttpClient;
-import za.co.fnb.host2host.integration.mail.dto.EmailSendDTO;
 
 import javax.net.ssl.SSLException;
 
@@ -45,7 +44,7 @@ public class EmailClient {
 
     }
 
-    public void sendMessage(EmailSendDTO data) {
+    public void sendMessage(SendEmailRequest data) {
 
         data.setFromEmail(sentFrom);
         data.setClientKey(mailServerClientKey);
@@ -62,7 +61,7 @@ public class EmailClient {
         webClient.post()
                 .uri(uriBuilder -> uriBuilder
                         .path("/send-message")
-//                        .queryParam("useBrandedTemplate",true)
+                        .queryParam("useBrandedTemplate",false)
                         .build()
                 )
                 .contentType(MediaType.MULTIPART_FORM_DATA)
@@ -72,7 +71,7 @@ public class EmailClient {
                 .block();
     }
 
-    private void sendApprovalMessageEmail(EmailSendDTO data,String approvalRequestId) {
+    private void sendApprovalMessageEmail(SendEmailRequest data, String approvalRequestId) {
 
         data.setFromEmail(sentFrom);
 
