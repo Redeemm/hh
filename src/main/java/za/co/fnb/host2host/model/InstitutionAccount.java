@@ -31,6 +31,7 @@ public class InstitutionAccount {
     @JoinColumn(name = "institution_id")
     private Institution institution;
 
+    @Column(unique = true)
     private String accountNumber;
 
     @Enumerated(EnumType.STRING)

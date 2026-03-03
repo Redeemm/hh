@@ -29,6 +29,9 @@
 	<properties>
 		<java.version>17</java.version>
         <camel.version>4.17.0</camel.version>
+        <execution.generate.id>pep.iris.v1</execution.generate.id>
+        <execution.generate.package>za.co.fnb.host2host.integration.pep.generated</execution.generate.package>
+        <execution.generate.inputSpec>swagger/test-api-v1.0.0-swagger.json</execution.generate.inputSpec>
 	</properties>
 
 	<dependencies>
@@ -160,6 +163,37 @@
 					</excludes>
 				</configuration>
 			</plugin>
+<!--            <plugin>-->
+<!--                <groupId>org.openapitools</groupId>-->
+<!--                <artifactId>openapi-generator-maven-plugin</artifactId>-->
+<!--                <version>7.5.0</version>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>${execution.generate.id}</id>-->
+<!--                        <goals>-->
+<!--                            <goal>generate</goal>-->
+<!--                        </goals>-->
+<!--                        <configuration>-->
+<!--                            <inputSpec>${basedir}/src/main/resources/${execution.generate.inputSpec}</inputSpec>-->
+<!--                            <output>${project.basedir}</output>-->
+<!--                            <generatorName>spring</generatorName>-->
+<!--                            <modelPackage>${execution.generate.package}</modelPackage>-->
+<!--                            <generateSupportingFiles>false</generateSupportingFiles>-->
+<!--                            <generateApis>false</generateApis>-->
+<!--                            <generateModelTests>false</generateModelTests>-->
+<!--                            <generateModelDocumentation>false</generateModelDocumentation>-->
+<!--                            <configOptions>-->
+<!--                                <sourceFolder>src/main/java</sourceFolder>-->
+<!--                                <library>spring-boot</library>-->
+<!--                                <dateLibrary>java8-localdatetime</dateLibrary>-->
+<!--                                <useJakartaEe>true</useJakartaEe>-->
+<!--                                <annotationLibrary>swagger2</annotationLibrary>-->
+<!--                                <openApiNullable>false</openApiNullable>-->
+<!--                            </configOptions>-->
+<!--                        </configuration>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
 		</plugins>
 	</build>
 

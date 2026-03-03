@@ -2,6 +2,7 @@ package za.co.fnb.host2host.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.service.spi.ServiceException;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -56,6 +57,11 @@ public class InstitutionContactService {
     }
 
     public InstitutionContactResponse save(AddInstitutionContactRequest request) {
+
+        if (institutionContactRepository.existsByValue(request.getValue())) {
+            throw new ServiceException("Contact value '" + request.getValue() + "' already exists");
+        }
+
         Institution institution = institutionRepository.findById(request.getInstitutionId())
                 .orElseThrow(() -> new RuntimeException("Institution not found with id: " + request.getInstitutionId()));
 

@@ -30,6 +30,7 @@ public class InstitutionContact {
     @Enumerated(EnumType.STRING)
     private InstitutionContactType type;
 
+    @Column(unique = true)
     private String value;
     private String label;
 

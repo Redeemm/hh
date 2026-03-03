@@ -2,6 +2,7 @@ package za.co.fnb.host2host.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.service.spi.ServiceException;
 import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -31,13 +32,13 @@ public class InstitutionAccountService {
     private final ModelMapper modelMapper;
 
     public List<InstitutionAccountResponse> findAll(InstitutionAccountListParams params) {
-        // Build specifications
+
         Specification<InstitutionAccount> spec = InstitutionAccountSpecification.searchByKeyword(params.getSearch())
                 .and(InstitutionAccountSpecification.hasInstitutionId(params.getInstitutionId()))
                 .and(InstitutionAccountSpecification.hasCurrency(params.getCurrency()))
                 .and(InstitutionAccountSpecification.hasLabel(params.getLabel()));
 
-        // Build pageable
+
         List<InstitutionAccount> accounts;
         if (params.getPage() != null && params.getLimit() != null) {
             Pageable pageable = PageRequest.of(
@@ -56,6 +57,10 @@ public class InstitutionAccountService {
     }
 
     public InstitutionAccountResponse save(AddInstitutionAccountRequest request) {
+        if (institutionAccountRepository.existsByAccountNumber(request.getAccountNumber())) {
+            throw new ServiceException("Account number '" + request.getAccountNumber() + "' already exists");
+        }
+
         Institution institution = institutionRepository.findById(request.getInstitutionId())
                 .orElseThrow(() -> new RuntimeException("Institution not found with id: " + request.getInstitutionId()));
 
@@ -74,20 +79,27 @@ public class InstitutionAccountService {
     public InstitutionAccountResponse update(Integer id, UpdateInstitutionAccountRequest request) {
         InstitutionAccount institutionAccount = this.get(id);
 
+        if (request.getAccountNumber() != null) {
+            if(institutionAccountRepository.existsByAccountNumber(request.getAccountNumber())){
+                throw new ServiceException("Account number '" + request.getAccountNumber() + "' already exists");
+
+            }
+            institutionAccount.setAccountNumber(request.getAccountNumber());
+        }
         if(request.getLabel() != null) institutionAccount.setLabel(request.getLabel());
         if(request.getInstitutionId() != null) {
             Institution institution = institutionRepository.findById(request.getInstitutionId())
                     .orElseThrow(() -> new RuntimeException("Institution not found with id: " + request.getInstitutionId()));
             institutionAccount.setInstitution(institution);
         }
-        if(request.getAccountNumber() != null) institutionAccount.setAccountNumber(request.getAccountNumber());
         if(request.getCurrency() != null) institutionAccount.setCurrency(request.getCurrency());
 
         return modelMapper.map(institutionAccount, InstitutionAccountResponse.class);
     }
 
-    public InstitutionAccountResponse getById(Integer id) {
-        InstitutionAccount institutionAccount = this.get(id);
+    public InstitutionAccountResponse getByAccountNumber(String accountNumber) {
+        InstitutionAccount institutionAccount = institutionAccountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(() -> new EntityNotFoundException("InstitutionAccount not found with account number: " + accountNumber));
         return modelMapper.map(institutionAccount, InstitutionAccountResponse.class);
     }
 

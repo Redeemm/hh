@@ -44,12 +44,12 @@ public class InstitutionAccountRoute extends RoutesTemplate {
                     .outType(InstitutionAccountApiResponse.class)
                     .to("direct:getAllInstitutionAccounts")
 
-                .get("/view/{id}")
-                    .id("getInstitutionAccountById")
-                    .description("Retrieve an institution account by ID")
-                    .param().name("id").type(RestParamType.path).dataType("integer").required(true).endParam()
+                .get("/view/{accountNumber}")
+                    .id("getInstitutionAccountByAccountNumber")
+                    .description("Retrieve an institution account by account number")
+                    .param().name("accountNumber").type(RestParamType.path).dataType("string").required(true).endParam()
                     .outType(InstitutionAccountSingleApiResponse.class)
-                    .to("direct:getInstitutionAccountById")
+                    .to("direct:getInstitutionAccountByAccountNumber")
 
                 .post("/add")
                     .id("createInstitutionAccount")
@@ -85,10 +85,10 @@ public class InstitutionAccountRoute extends RoutesTemplate {
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 
-        from("direct:getInstitutionAccountById")
-                .routeId("getInstitutionAccountByIdRoute")
-                .process(exchange -> auditProcessor.startAudit(exchange, "Get Institution Account By ID", page))
-                .bean(institutionAccountService, "getById(${header.id})")
+        from("direct:getInstitutionAccountByAccountNumber")
+                .routeId("getInstitutionAccountByAccountNumberRoute")
+                .process(exchange -> auditProcessor.startAudit(exchange, "Get Institution Account By Account Number", page))
+                .bean(institutionAccountService, "getByAccountNumber(${header.accountNumber})")
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 

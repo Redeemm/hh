@@ -4,8 +4,10 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Configuration;
+import za.co.fnb.host2host.dto.institutioncontact.InstitutionContactResponse;
 import za.co.fnb.host2host.dto.institutioncredentials.InstitutionCredentialsResponse;
 import za.co.fnb.host2host.dto.productservice.ProductServiceResponse;
+import za.co.fnb.host2host.model.InstitutionContact;
 import za.co.fnb.host2host.model.InstitutionCredential;
 import za.co.fnb.host2host.model.ProductService;
 import za.co.fnb.host2host.service.InstitutionCredentialsService;
@@ -26,6 +28,10 @@ public class ModelMapperCustomizer {
         modelMapper.typeMap(InstitutionCredential.class,InstitutionCredentialsResponse.class)
                 .addMapping(src -> src.getInstitution().getInstitutionId(),
                         InstitutionCredentialsResponse::setInstitutionId);
+
+        modelMapper.typeMap(InstitutionContact.class, InstitutionContactResponse.class)
+                .addMapping(src -> src.getInstitution().getInstitutionId(),
+                        InstitutionContactResponse::setInstitutionId);
     }
 }
 

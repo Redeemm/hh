@@ -38,10 +38,6 @@ public class InstitutionCredential {
     @JoinColumn(name = "institution_id")
     private Institution institution;
 
-    private String refreshToken;
-
-    private LocalDateTime refreshTokenExpiresAt;
-
     @CreationTimestamp
     private LocalDateTime createdAt;
 
