@@ -1,0 +1,547 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "description" : "getAccountDetails",
+    "version" : "v1.0.0",
+    "title" : "getAccountDetails"
+  },
+  "host" : "api.server.com",
+  "basePath" : "/api/v1.0.0/",
+  "tags" : [ ],
+  "schemes" : [ "http", "https" ],
+  "security" : [ {
+    "basicAuth" : [ ]
+  }, {
+    "apiKey" : [ ]
+  } ],
+  "paths" : {
+    "/inflxpayad/payments/accounts-details-lookup/v1" : {
+      "post" : {
+        "tags" : [ ],
+        "summary" : "getAccountDetails",
+        "description" : "getAccountDetails",
+        "operationId" : "getAccountDetails",
+        "produces" : [ "application/json" ],
+        "parameters" : [ 
+        {
+            "in": "body",
+            "name": "Account Number",
+            "description": "body Payload",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AccountDetailsDataRequestBody"
+            }
+        },
+        {
+          "description": "A unique identifier for each API interaction. The intent of the header is to provide an identifier to use for technical support queries between systems.",
+          "name": "X-Request-ID",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Correlates all API calls participating in a conversation. A conversation encompases all the API calls required to complete a business event. This includes callbacks, cascading calls (Service A calls Service B which in turn calls Service C due to Service A's call) or multiple first level calls. The intent of the header is to easily identify/query related calls during support queries.",
+          "name": "X-Correlation-ID",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "A header option if idempotentcy based on request data is not viable. Add to your service only if required.",
+          "name": "X-Idempotency-Key",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-TraceId",
+          "in": "header",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-ParentSpanId",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-SpanId",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-Sampled",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-Flags",
+          "in": "header",
+          "type": "string"
+        },  
+        {
+          "name" : "companyId",
+          "in" : "query",
+          "description" : "Identifier of the lead company of the underlying Entity/Company/Branch for the respective contract for customer data protection purposes. Example US0010001.",
+          "required" : false,
+          "type" : "string"
+        },  {
+          "name" : "page_size",
+          "in" : "query",
+          "description" : "The total number of records per page",
+          "required" : false,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "page_start",
+          "in" : "query",
+          "description" : "The record from which the response should be displayed",
+          "required" : false,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "page_token",
+          "in" : "query",
+          "description" : "Unique id expected to get as part of response from Transact on every enquiry request.",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "credentials",
+          "in" : "header",
+          "description" : "Username and password to authenticate the API against core-banking.",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "companyId",
+          "in" : "header",
+          "description" : "Identifier of the lead company of the underlying Entity/Company/Branch for the respective contract for customer data protection purposes. Example US0010001.",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "deviceId",
+          "in" : "header",
+          "description" : "Identifies the device type",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "userRole",
+          "in" : "header",
+          "description" : "User who initiated the transaction",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "disablePagination",
+          "in" : "header",
+          "description" : "Indicates the pagination header attributes availability. If set to 'true', it fetches all the data",
+          "required" : false,
+          "type" : "boolean"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "AccountDetailsResponse",
+            "schema" : {
+              "$ref" : "#/definitions/AccountDetailsResponse"
+            }
+          },
+          "default" : {
+            "description" : "QueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/QueryErrorResponse"
+            }
+          },
+          "400" : {
+            "description" : "BusinessQueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/BusinessQueryErrorResponse"
+            }
+          },
+          "500" : {
+            "description" : "SystemQueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/SystemQueryErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions" : {
+    "basicAuth" : {
+      "type" : "basic"
+    },
+    "apiKey" : {
+      "type" : "apiKey",
+      "name" : "Authorization",
+      "in" : "header"
+    }
+  },
+  "definitions" : {
+    "QueryHeader" : {
+      "properties" : {
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by Transact"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        },
+        "page_size" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The total number of records per page"
+        },
+        "page_start" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The record from which the response should be displayed"
+        },
+        "total_size" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The total number of records present"
+        },
+        "page_token" : {
+          "type" : "string",
+          "description" : "Unique id expected to get as part of response from Transact on every enquiry request"
+        }
+      }
+    },
+    "AccountDetailsDataResponse": {
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/definitions/AccountDetailsResponse"
+				}
+			}
+		},
+        "AccountDetailsDataRequestBody": {
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/definitions/AccountNumber"
+				}
+			}
+		},
+      "AccountNumber": {
+			"type": "object",
+			"properties": {
+				"accountNumber": {
+                    "type": "string",
+                    "description":""
+                },
+                "cashierPhone": {
+                "type": "string",
+                "description":""
+                }
+            }
+		},
+    "AccountDetailsResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/QueryHeader"
+        },
+        "body" : {
+          "$ref" : "#/definitions/AccountDetailsResponseBody"
+        }
+      },
+      "description" : "AccountDetailsResponse"
+    },
+    "AccountDetailsResponseBody" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "customerInformation" : {
+            "type" : "array",
+            "items" : {
+              "type" : "object",
+              "properties" : {
+                "customerNumber" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "companyId" : {
+                  "type" : "array",
+                  "description" : "Identifier of the lead company of the underlying Entity/Company/Branch for the respective contract for customer data protection purposes. Example US0010001.",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerUCN" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerName" : {
+                  "type" : "array",
+                  "description" : "Name of the customer",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerType" : {
+                  "type" : "array",
+                  "description" : "Contains the type of customer, for example ACTIVE, PROSPECT.",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerTypeDescription" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerIdType" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerIdNumber" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerRelationshipCode" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "customerKycInd" : {
+                  "type" : "array",
+                  "description" : "",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "accountOfficer" : {
+                  "type" : "array",
+                  "description" : "Identifier of Department Account Officer",
+                  "items" : {
+                    "type" : "string"
+                  }
+                },
+                "dateOfBirth" : {
+                  "type" : "array",
+                  "description" : "The date of birth of an individual customer",
+                  "items" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            }
+          },
+          "accountNumber" : {
+            "type" : "string",
+            "description" : "",
+            "maxLength" : 19
+          },
+          "accountName" : {
+            "type" : "string",
+            "description" : "Display name or short name of the account specified.",
+            "maxLength" : 50
+          },
+          "accountType" : {
+            "type" : "string",
+            "description" : "Groups the products based on their type, eg, Checking, Savings, CD etc,.",
+            "maxLength" : 6
+          },
+          "currency" : {
+            "type" : "string",
+            "description" : "Identifies the currency. E.g. USD, GBP etc",
+            "maxLength" : 3
+          },
+          "workingBalance" : {
+            "type" : "string",
+            "description" : "Real-time balance including all authorised transactions posted against the account and, unless it is a nostro or internal account, unauthorised debit entries."
+          },
+          "accountOpenedDate" : {
+            "type" : "string",
+            "description" : "",
+            "maxLength" : 11
+          },
+          "ACCUCounter" : {
+            "type" : "string",
+            "description" : "",
+            "maxLength" : 17
+          },
+          "ACCUMoreIndicator" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "cashierPhone" : {
+            "type" : "string",
+            "description" : "",
+            "maxLength" : 15
+          },
+          "cashierName" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "dateOfCapture" : {
+            "type" : "string",
+            "description" : ""
+          },
+          "dormancyStatus" : {
+            "type" : "string",
+            "description" : "Indicates the Dormancy status",
+            "maxLength" : 19
+          }
+        }
+      }
+    },
+    "ErrorHeader" : {
+      "properties" : {
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by Transact"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        }
+      }
+    },
+    "QueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/QueryErrorResponseBody"
+        }
+      },
+      "description" : "QueryErrorResponse"
+    },
+    "QueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message "
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: "
+        }
+      }
+    },
+    "BusinessQueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/BusinessQueryErrorResponseBody"
+        }
+      },
+      "description" : "BusinessQueryErrorResponse"
+    },
+    "BusinessQueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message for bad requests"
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: Business"
+        }
+      }
+    },
+    "SystemQueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/SystemQueryErrorResponseBody"
+        }
+      },
+      "description" : "SystemQueryErrorResponse"
+    },
+    "SystemQueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message caused by server"
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: System"
+        }
+      }
+    }
+  }
+}

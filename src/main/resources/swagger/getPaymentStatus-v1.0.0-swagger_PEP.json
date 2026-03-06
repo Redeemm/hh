@@ -1,0 +1,426 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "description" : "getPaymentStatus",
+    "version" : "v1.0.0",
+    "title" : "getPaymentStatus"
+  },
+  "host" : "api.server.com",
+  "tags" : [ ],
+  "schemes" : [ "http", "https" ],
+  "security" : [ {
+    "basicAuth" : [ ]
+  }, {
+    "apiKey" : [ ]
+  } ],
+  "paths" : {
+    "/inflxpayad/payments/get-payment-status/v1" : {
+      "post" : {
+        "tags" : [ "getPaymentStatus"],
+        "summary" : "getPaymentStatus",
+        "description" : "getPaymentStatus",
+        "operationId" : "getPaymentStatus",
+        "produces" : [ "application/json" ],
+        "parameters" : [ 
+          
+        {
+          "in": "body",
+          "name": "GetPaymentStatus",
+          "description": "body Payload",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/GetPaymentStatusDataRequestBody"
+          }
+        },  
+        {
+          "description": "A unique identifier for each API interaction. The intent of the header is to provide an identifier to use for technical support queries between systems.",
+          "name": "X-Request-ID",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Correlates all API calls participating in a conversation. A conversation encompases all the API calls required to complete a business event. This includes callbacks, cascading calls (Service A calls Service B which in turn calls Service C due to Service A's call) or multiple first level calls. The intent of the header is to easily identify/query related calls during support queries.",
+          "name": "X-Correlation-ID",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "A header option if idempotentcy based on request data is not viable. Add to your service only if required.",
+          "name": "X-Idempotency-Key",
+          "in": "header",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-TraceId",
+          "in": "header",
+          "type": "string",
+          "required": true
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-ParentSpanId",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-SpanId",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-Sampled",
+          "in": "header",
+          "type": "string"
+        },
+        {
+          "description": "Please look at OpenTracing B3 headers for details, usage and supporting libraries",
+          "name": "X-B3-Flags",
+          "in": "header",
+          "type": "string"
+        }
+    ],
+        "responses" : {
+          "200" : {
+            "description" : "PaymentStatusResponse",
+            "schema" : {
+              "$ref" : "#/definitions/PaymentStatusResponse"
+            }
+          },
+          "default" : {
+            "description" : "QueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/QueryErrorResponse"
+            }
+          },
+          "400" : {
+            "description" : "BusinessQueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/BusinessQueryErrorResponse"
+            }
+          },
+          "500" : {
+            "description" : "SystemQueryErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/SystemQueryErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions" : {
+    "basicAuth" : {
+      "type" : "basic"
+    },
+    "apiKey" : {
+      "type" : "apiKey",
+      "name" : "Authorization",
+      "in" : "header"
+    }
+  },
+  "definitions" : {
+    "QueryHeader" : {
+      "properties" : {
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by Transact"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        },
+        "page_size" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The total number of records per page"
+        },
+        "page_start" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The record from which the response should be displayed"
+        },
+        "total_size" : {
+          "type" : "integer",
+          "format" : "int32",
+          "description" : "The total number of records present"
+        },
+        "page_token" : {
+          "type" : "string",
+          "description" : "Unique id expected to get as part of response from Transact on every enquiry request"
+        }
+      }
+    },
+    "GetPaymentStatusDataResponseBody": {
+			"type": "object",
+			"properties": {
+				"data": {
+					"$ref": "#/definitions/PaymentStatusResponse"
+				}
+			}
+		},
+    "GetPaymentStatusDataRequestBody": {
+        "type": "object",
+        "properties": {
+            "data": {
+                "$ref": "#/definitions/PaymentStatus"
+            }
+        }
+    },
+    "PaymentStatus": {
+        "type": "object",
+        "properties": {
+            "FTNumber": {
+                "type": "string",
+                "description":"Deprecated - Transaction reference"
+            },
+            "SendersReferenceIncoming": {
+                "type": "string",
+                "description":"Deprecated - Sender reference incoming"
+            },
+            "pageSize": {
+                "type": "integer",
+                "description":""
+            },
+            "pageStart": {
+                "type": "integer",
+                "description":""
+            },
+            "pageToken": {
+                "type": "string",
+                "description":""
+            },
+            "credentials": {
+                "type": "string",
+                "description":"Username and password to authenticate the API against core-banking."
+            }, 
+            "companyId": {
+                "type": "string",
+                "description":"Identifier of the lead company of the underlying Entity/Company/Branch for the respective contract for customer data protection purposes. Example US0010001."
+            },
+            "deviceId": {
+                "type": "string",
+                "description":"Identifies the device type"
+            },
+            "userRole": {
+                "type": "string",
+                "description":"User who initiated the transaction"
+            },
+            "disablePagination": {
+                "type": "boolean",
+                "description":"Indicates the pagination header attributes availability. If set to 'true', it fetches all the data"
+            }
+          }
+        },
+
+    "PaymentStatusResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/QueryHeader"
+        },
+        "body" : {
+          "$ref" : "#/definitions/PaymentStatusResponseBody"
+        }
+      },
+      "description" : "PaymentStatusResponse"
+    },
+    "PaymentStatusResponseBody" : {
+      "type" : "array",
+      "items" : {
+        "type" : "object",
+        "properties" : {
+          "companyId" : {
+            "type" : "string",
+            "description" : "Identifier of the lead company of the underlying Entity/Company/Branch for the respective contract for customer data protection purposes. Example US0010001.",
+            "maxLength" : 3
+          },
+          "requestedExecutionDate" : {
+            "type" : "string",
+            "description" : "Indicates the date at which the payment needs to be executed as requested by the Requestor",
+            "maxLength" : 11
+          },
+          "FtNumber" : {
+            "type" : "string",
+            "description" : "Deprecated - Transaction reference",
+            "maxLength" : 16
+          },
+          "sendersReferenceIncoming" : {
+            "type" : "string",
+            "description" : "Deprecated - Sender reference incoming",
+            "maxLength" : 35
+          },
+          "transactionCurrency" : {
+            "type" : "string",
+            "description" : "Indicates the currency of the transaction. For example GBP, USD etc.",
+            "maxLength" : 3
+          },
+          "transactionAmount" : {
+            "type" : "string",
+            "description" : "",
+            "maxLength" : 17
+          },
+          "statusCode" : {
+            "type" : "string",
+            "description" : "Status code, as defined by the institution",
+            "maxLength" : 4
+          },
+          "statusDescription" : {
+            "type" : "string",
+            "description" : "Specifies status description to be sent to the monitoring system in case of non succesful event.",
+            "maxLength" : 4
+          },
+          "errorCode" : {
+            "type" : "string",
+            "description" : "Indicates the error code which is encountered during payment processing as returned by payment system ",
+            "maxLength" : 16
+          },
+          "additionalInformation" : {
+            "type" : "string",
+            "description" : "Additional Information provided to add context",
+            "maxLength" : 16
+          }
+        }
+      }
+    },
+    "ErrorHeader" : {
+      "properties" : {
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by Transact"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        }
+      }
+    },
+    "QueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/QueryErrorResponseBody"
+        }
+      },
+      "description" : "QueryErrorResponse"
+    },
+    "QueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message "
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: "
+        }
+      }
+    },
+    "BusinessQueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/BusinessQueryErrorResponseBody"
+        }
+      },
+      "description" : "BusinessQueryErrorResponse"
+    },
+    "BusinessQueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message for bad requests"
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: Business"
+        }
+      }
+    },
+    "SystemQueryErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/SystemQueryErrorResponseBody"
+        }
+      },
+      "description" : "SystemQueryErrorResponse"
+    },
+    "SystemQueryErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "description" : "The identifier of the error message"
+        },
+        "message" : {
+          "type" : "string",
+          "description" : "The actual Transact error message caused by server"
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: System"
+        }
+      }
+    }
+  }
+}

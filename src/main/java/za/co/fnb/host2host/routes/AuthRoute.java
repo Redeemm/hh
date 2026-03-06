@@ -66,7 +66,7 @@ public class AuthRoute extends RoutesTemplate{
                     .description("Proxy V3 Validate OTP")
                     .param().name("id").type(RestParamType.path).dataType("string").required(true).description("Proxy request ID (UUID)").endParam()
                     .param().name("otp").type(RestParamType.path).dataType("string").required(true).description("One-Time Password (OTP) for validation").endParam()
-                    .outType(ProxyApiResponseWithToken.class)
+                    .outType(ProxyApiResponse.class)
                     .to("direct:proxyV3ValidateOtp");
 
 
@@ -112,7 +112,7 @@ public class AuthRoute extends RoutesTemplate{
                 .process(exchange -> {
                     String id = exchange.getIn().getHeader("id", String.class);
                     String otp = exchange.getIn().getHeader("otp", String.class);
-                    ProxyApiResponseWithToken response = proxyLdapAuthService.proxyV3ValidateOtp(id, otp);
+                    ProxyApiResponse response = proxyLdapAuthService.proxyV3ValidateOtp(id, otp);
                     exchange.getMessage().setBody(response);
                 })
                 .process(auditProcessor::completeAudit);
