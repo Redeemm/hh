@@ -82,6 +82,13 @@ public class InstitutionCredentialsRoute extends RoutesTemplate {
                     .outType(InstitutionTokenSingleApiResponse.class)
                     .to("direct:generateInstitutionToken")
 
+                .get("/{institutionId}")
+                    .id("getInstitutionCredentials")
+                    .description("Retrieve credentials (excluding password and API key) for an institution")
+                    .param().name("institutionId").type(RestParamType.path).dataType("integer").required(true).description("Institution ID").endParam()
+                    .outType(InstitutionCredentialsSingleApiResponse.class)
+                    .to("direct:getInstitutionCredentials")
+
                 .post("/send-credentials/{institutionId}")
                     .id("sendInstitutionCredentials")
                     .description("Send institution credentials by email")
@@ -144,6 +151,13 @@ public class InstitutionCredentialsRoute extends RoutesTemplate {
                 .process(exchange -> auditProcessor.startAudit(exchange, "Generate Institution Token", page))
                 .to("bean-validator://generateInstitutionTokenValidator")
                 .bean(institutionCredentialsService, "generateToken(${body})")
+                .process(apiResponseWrapperProcessor)
+                .process(auditProcessor::completeAudit);
+
+        from("direct:getInstitutionCredentials")
+                .routeId("getInstitutionCredentialsRoute")
+                .process(exchange -> auditProcessor.startAudit(exchange, "Get Institution Credentials", page))
+                .bean(institutionCredentialsService, "getCredentials(${header.institutionId})")
                 .process(apiResponseWrapperProcessor)
                 .process(auditProcessor::completeAudit);
 

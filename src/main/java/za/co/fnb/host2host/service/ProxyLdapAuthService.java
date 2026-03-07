@@ -41,16 +41,8 @@ public class ProxyLdapAuthService {
         return adProxyV3Service.searchAuthenticate2FA(proxyRequest);
     }
 
-    public ProxyApiResponseWithToken proxyV3ValidateOtp(String id, String otp){
-        var response = adProxyV3Service.validateOtp(id,otp);
-
-        if(response.getStatusCode().equals(SUCCESS_CODE)){
-            return generateUserToken(response);
-        }
-
-        return ProxyApiResponseWithToken.builder()
-                .proxyApiResponse(response)
-                .build();
+    public ProxyApiResponse proxyV3ValidateOtp(String id, String otp){
+        return adProxyV3Service.validateOtp(id,otp);
     }
 
     public ProxyApiResponseWithToken proxyV2Status(String id){

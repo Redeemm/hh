@@ -1,0 +1,1812 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "description" : "createPaymentOrder",
+    "version" : "v1.0.0",
+    "title" : "createPaymentOrder"
+  },
+  "host" : "api.server.com",
+  "basePath" : "/api/v1.0.0/",
+  "tags" : [ ],
+  "schemes" : [ "http", "https" ],
+  "security" : [ {
+    "basicAuth" : [ ]
+  }, {
+    "apiKey" : [ ]
+  } ],
+  "paths" : {
+    "/ttrans0/orderpayment/payments/create-payment-order/v1.0.0" : {
+      "post" : {
+        "summary" : "createPaymentOrder",
+        "description" : "createPaymentOrder",
+        "operationId" : "createPaymentOrder",
+        "produces" : [ "application/json" ],
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "payload",
+          "description" : "body Payload",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/definitions/createPaymentOrder"
+          }
+        }, {
+          "name" : "credentials",
+          "in" : "header",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "companyId",
+          "in" : "header",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "deviceId",
+          "in" : "header",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "userRole",
+          "in" : "header",
+          "required" : false,
+          "type" : "string"
+        }, {
+          "name" : "validate_only",
+          "in" : "query",
+          "description" : "The identifier to indicate if it is set to only validate or not.",
+          "required" : false,
+          "type" : "boolean"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "PaymentOrderResponse",
+            "schema" : {
+              "$ref" : "#/definitions/PaymentOrderResponse"
+            }
+          },
+          "default" : {
+            "description" : "ScreenErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/ScreenErrorResponse"
+            }
+          },
+          "400" : {
+            "description" : "BusinessScreenErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/BusinessScreenErrorResponse"
+            }
+          },
+          "500" : {
+            "description" : "SystemScreenErrorResponse",
+            "schema" : {
+              "$ref" : "#/definitions/SystemScreenErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions" : {
+    "basicAuth" : {
+      "type" : "basic"
+    },
+    "apiKey" : {
+      "type" : "apiKey",
+      "name" : "Authorization",
+      "in" : "header"
+    }
+  },
+  "definitions" : {
+    "PayloadHeader" : {
+      "properties" : {
+        "override" : {
+          "type" : "object",
+          "properties" : {
+            "overrideDetails" : {
+              "type" : "array",
+              "items" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "description" : "The identifier of the override."
+                  },
+                  "description" : {
+                    "type" : "string",
+                    "description" : "The actual override message."
+                  },
+                  "code" : {
+                    "type" : "string",
+                    "description" : "The code related to override message."
+                  },
+                  "responseCode" : {
+                    "type" : "string",
+                    "description" : "The user input to accept/reject the override."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            }
+          }
+        }
+      }
+    },
+    "createPaymentOrderBody" : {
+      "type" : "object",
+      "properties" : {
+        "narratives" : {
+          "type" : "array",
+          "description" : "The additional text printed on descriptive statements in addition to the standard narrative and/or reference",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "narrative" : {
+                "type" : "string",
+                "description" : "The additional text printed on descriptive statements in addition to the standard narrative and/or reference",
+                "minLength" : 0,
+                "maxLength" : 65
+              }
+            }
+          }
+        },
+        "additionalInformations" : {
+          "type" : "array",
+          "description" : "Additional Information provided to add context",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "additionalInformation" : {
+                "type" : "string",
+                "description" : "Additional Information provided to add context",
+                "minLength" : 0,
+                "maxLength" : 65
+              }
+            }
+          }
+        },
+        "remittanceInformations" : {
+          "type" : "array",
+          "description" : "Indicates the remittance information that is supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system, in an unstructured form.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "remittanceInformation" : {
+                "type" : "string",
+                "description" : "Indicates the remittance information that is supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system, in an unstructured form.",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "beneficiaryAddresses" : {
+          "type" : "array",
+          "description" : "The address of the Beneficiary if the customer number of the Beneficiary is not known",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "beneficiaryAddress" : {
+                "type" : "string",
+                "description" : "The address of the Beneficiary if the customer number of the Beneficiary is not known",
+                "minLength" : 0,
+                "maxLength" : 100
+              }
+            }
+          }
+        },
+        "signatories" : {
+          "type" : "array",
+          "description" : "",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "signatory" : {
+                "type" : "string",
+                "description" : "The authorised signatories for the payments can be specified here. More applicable in case of corporate payments where multiple signatories are required to sign a payment instruction",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "invoiceReferences" : {
+          "type" : "array",
+          "description" : "It provides the reference of the invoice ",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "invoiceReference" : {
+                "type" : "string",
+                "description" : "It provides the reference of the invoice ",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "charges" : {
+          "type" : "array",
+          "description" : "Defines the charges collected for a transaction",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "chargeType" : {
+                "type" : "string",
+                "description" : "Indicates the charge types which are applicable for the transaction. Example: CORRBKCHG",
+                "minLength" : 0,
+                "maxLength" : 20
+              },
+              "chargeName" : {
+                "type" : "string",
+                "description" : "The description of the charge to be taken for payment",
+                "minLength" : 0,
+                "maxLength" : 50
+              },
+              "chargeCurrency" : {
+                "type" : "string",
+                "description" : "Indicates the currency code of the charge account from where the fee is deducted",
+                "minLength" : 0,
+                "maxLength" : 14
+              },
+              "chargeAmount" : {
+                "type" : "number",
+                "description" : "Retrieves the Charge Amount after redeem",
+                "minimum" : 0,
+                "maximum" : 19
+              },
+              "chargeAccountCurrencyAmount" : {
+                "type" : "string",
+                "description" : "Holds the charge to be applied for the corresponding charge type for the order in the currency of the charge account",
+                "minLength" : 0,
+                "maxLength" : 27
+              }
+            }
+          }
+        },
+        "overrides" : {
+          "type" : "array",
+          "description" : "The override message is captured  that was generated at the time of commitment of the transaction to the database.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "override" : {
+                "type" : "string",
+                "description" : "The override message is captured  that was generated at the time of commitment of the transaction to the database.",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "reasons" : {
+          "type" : "array",
+          "description" : "Contains the reason for the creation of the Mandate",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "reason" : {
+                "type" : "string",
+                "description" : "Contains the reason for the creation of the Mandate",
+                "minLength" : 0,
+                "maxLength" : 6
+              }
+            }
+          }
+        },
+        "accountWithInstitutionAddresses" : {
+          "type" : "array",
+          "description" : "Contains the additional address lines of the account with institution.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "accountWithInstitutionAddress" : {
+                "type" : "string",
+                "description" : "Contains the additional address lines of the account with institution.",
+                "minLength" : 0,
+                "maxLength" : 100
+              }
+            }
+          }
+        },
+        "orderingPostAddrLine" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "debtorAddress" : {
+                "type" : "string",
+                "description" : "Debtor address details",
+                "minLength" : 0,
+                "maxLength" : 70
+              }
+            }
+          }
+        },
+        "contextNames" : {
+          "type" : "array",
+          "description" : "Field name returned by the payment engine (TPH) for information or further processing.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "contextName" : {
+                "type" : "string",
+                "description" : "Field name returned by the payment engine (TPH) for information or further processing.",
+                "minLength" : 0,
+                "maxLength" : 11
+              }
+            }
+          }
+        },
+        "contextValues" : {
+          "type" : "array",
+          "description" : "Field value returned by the payment engine (TPH) for information or further processing.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "contextValue" : {
+                "type" : "string",
+                "description" : "Field value returned by the payment engine (TPH) for information or further processing.",
+                "minLength" : 0,
+                "maxLength" : 12
+              }
+            }
+          }
+        },
+        "messageType" : {
+          "type" : "array",
+          "description" : "Defines the type of swift messages that are sent or received for a transaction",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "incomingMessageType" : {
+                "type" : "string",
+                "description" : "Indicates the supported message type to be received from the clearing house or the direct participant.",
+                "minLength" : 0,
+                "maxLength" : 19
+              }
+            }
+          }
+        },
+        "paymentDocumentReferences" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "paymentDocumentReference" : {
+                "type" : "string",
+                "description" : "Contains the reference of the document.",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "paymentOrderProductId" : {
+          "type" : "string",
+          "description" : "Indicates the payment order product for which payment is initiated",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "debitAccountId" : {
+          "type" : "string",
+          "description" : "Indicates the debit account number of the payment or transaction.",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "debitAccountIBAN" : {
+          "type" : "string",
+          "description" : "International Bank Account Number (IBAN) of the debtor account, required only for International transfers/payments outside the Bank. For example: GB98 MIDL07009312345678, FR7630006000011234567890189",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "debitCurrency" : {
+          "type" : "string",
+          "description" : "Currency of the debit account. For example: USD, EUR etc.",
+          "minLength" : 0,
+          "maxLength" : 13
+        },
+        "debitValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Date on which the amount will be debited for settlement"
+        },
+        "creditAccountId" : {
+          "type" : "string",
+          "description" : "Credit account identifier of the payment or transaction",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "creditAccountIBAN" : {
+          "type" : "string",
+          "description" : "Indicates the IBAN of the credit account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "orderingCustomerId" : {
+          "type" : "string",
+          "description" : "Indicates the customer id for the ordering customer",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "orderingCustomerName" : {
+          "type" : "string",
+          "description" : "Indicates the name of Ordering Customer",
+          "minLength" : 0,
+          "maxLength" : 140
+        },
+        "paymentCurrencyId" : {
+          "type" : "string",
+          "description" : "The currency of payment.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "amount" : {
+          "type" : "number",
+          "description" : "This is the payment amount",
+          "minimum" : 0,
+          "maximum" : 19
+        },
+        "executionDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Date on which the transaction or payment gets processed, i.e. the processing date of the transaction."
+        },
+        "treasuryRate" : {
+          "type" : "string",
+          "description" : "The Treasury rate for the conversion between payment currency and the ordering currency",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "forexSpread" : {
+          "type" : "string",
+          "description" : "The spread that is applied to the published internal exchange rates to derive the final exchange rate or the customer rate for the transaction for currency conversion between ordering currency and payment currency",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "orderingPaymentFxCustomerRate" : {
+          "type" : "string",
+          "description" : "The customer rate for the conversion between payment currency and ordering currency",
+          "minLength" : 0,
+          "maxLength" : 29
+        },
+        "orderingPortfolio" : {
+          "type" : "string",
+          "description" : "Indicates the portfolio id for the debit side if the account belongs to a specific portfolio",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "creditPortfolio" : {
+          "type" : "string",
+          "description" : "Indicates the portfolio id for the credit side if the account belongs to a specific portfolio",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "orderingReference" : {
+          "type" : "string",
+          "description" : "The reference related to the ordering details",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "chargeBearer" : {
+          "type" : "string",
+          "description" : "Bearer of the charges of the order. For example: BEN(All transaction charges are to be borne by the beneficiary customer.), OUR(All transaction charges are to be borne by the ordering customer.), SHA(Transaction charges on the Sender's side are to be borne by the ordering customer, transaction charges on the Receiver's side are to be borne by the beneficiary customer.)",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "beneficiaryId" : {
+          "type" : "string",
+          "description" : "Indicates the reference of the financial institution that allows access to the beneficiary information",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "beneficiaryAccountId" : {
+          "type" : "string",
+          "description" : "Unique account identifier of the beneficiary account number.",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "beneficiaryBIC" : {
+          "type" : "string",
+          "description" : "BIC (Bank Identifier Code) of the beneficiary customer ",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "beneficiaryName" : {
+          "type" : "string",
+          "description" : "Short title or short name of the beneficiary",
+          "minLength" : 0,
+          "maxLength" : 70
+        },
+        "accountWithBankBIC" : {
+          "type" : "string",
+          "description" : "This is the BIC code of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 27
+        },
+        "beneficiaryBankClearingCode" : {
+          "type" : "string",
+          "description" : "Clearing code or sort code of the beneficiary bank",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "accountWithBankClearingCode" : {
+          "type" : "string",
+          "description" : "This is the national clearing code or sort code of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "clearingChannel" : {
+          "type" : "string",
+          "description" : "Indicates the clearing channel for the payment in the ISO format of the Clearing System Identifiers",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "structuredCreditorReference" : {
+          "type" : "string",
+          "description" : "Contains description of the credit account reference",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "beneficiaryCountryCode" : {
+          "type" : "string",
+          "description" : "Creditor country code details",
+          "minLength" : 0,
+          "maxLength" : 22
+        },
+        "beneficiaryIBAN" : {
+          "type" : "string",
+          "description" : "International Bank Account Number (IBAN) of the beneficiary account, required only for International transfers/payments outside the Bank. For example: GB98 MIDL07009312345678, FR7630006000011234567890189",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "accountWithBankIBAN" : {
+          "type" : "string",
+          "description" : "This is the IBAN of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "requiredCreditValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "The credit value date i.e. tentative date on which the payment system will process the payment"
+        },
+        "purpose" : {
+          "type" : "string",
+          "description" : "Purpose identifier of the payment or transaction, for SEPA payments in general.",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "structuredCommunicationCode" : {
+          "type" : "string",
+          "description" : "Creditor reference in a coded form i.e - RADM (RemittanceAdviceMessage) - RPIN (RelatedPaymentInstruction) - FXDR (ForeignExchangeDealReference) - DISP (DispatchAdvice) - PUOR (PurchaseOrder) - SCOR (StructuredCommunicationReference)",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "structuredIssuer" : {
+          "type" : "string",
+          "description" : "Entity that assigns the identification",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "endToEndReference" : {
+          "type" : "string",
+          "description" : "Indicates the end to end reference for the payment. This field can be provided by the person who instructs the payment and this flows through the lifecycle of the payment.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "instructionIdReference" : {
+          "type" : "string",
+          "description" : "Indicates the SEPA purpose of the SEPA Payment",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "termsAndConditions" : {
+          "type" : "string",
+          "description" : "Specifies the terms and conditions in the text format for the payment instruction, if any.",
+          "minLength" : 0,
+          "maxLength" : 120
+        },
+        "indicativeRate" : {
+          "type" : "string",
+          "description" : "The indicative rate at the time of submitting a payment initiation request. Actual rate with which the payment will be processed will be calculated/ fetched during payment processing. ",
+          "minLength" : 0,
+          "maxLength" : 14
+        },
+        "chargeAccountId" : {
+          "type" : "string",
+          "description" : "Indicates the account to which the charges has to be levied. Used when charges are to be taken from a separate account",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "chargeAccountCurrencyId" : {
+          "type" : "string",
+          "description" : "When a charge account is specified, this field indicates the currency of the charge account",
+          "minLength" : 0,
+          "maxLength" : 23
+        },
+        "creditValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Reference quoted by the credit account for a payment"
+        },
+        "PSDCompliant" : {
+          "type" : "string",
+          "description" : "Defines whether the transaction is PSD (Payment Services Directive) compliant or not.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "totalDebitAmount" : {
+          "type" : "string",
+          "description" : "The total debit amount including the charges associated for the payment",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "localInstrumentCode" : {
+          "type" : "string",
+          "description" : "List of transfer type has been mentioned locally in a record",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "recordStatus" : {
+          "type" : "string",
+          "description" : "General status of the record. Possible values: - null - authorised - IHLD - input, on hold - INAU - input, not authorised - INA2 - input, authorised, pending second authorisation - INAO - input, not authorised with blocking overrides - RNAU - reversed, not authorised - RNAO - reversed, not authorised with blocking overrides",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "bulkReference" : {
+          "type" : "string",
+          "description" : "Contains bulk master reference for the payment.",
+          "minLength" : 0,
+          "maxLength" : 13
+        },
+        "bulkTypeId" : {
+          "type" : "string",
+          "description" : "Identifier of the bulk update type record that holds default conditions required for Bulk Master creation. SINGLE and MULTI are two record references used by payment order application for processing payments induced through Bulk Master.",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "action" : {
+          "type" : "string",
+          "description" : "Refers to view or cancel options.",
+          "minLength" : 0,
+          "maxLength" : 6
+        },
+        "cancelReason" : {
+          "type" : "string",
+          "description" : "Contains the reason for which the payment is cancelled.",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "cancelRemark" : {
+          "type" : "string",
+          "description" : "Contains the remarks given for cancellation.",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "initiationTime" : {
+          "type" : "string",
+          "description" : "Initiation of the payment time details",
+          "minLength" : 0,
+          "maxLength" : 14
+        },
+        "orderInitiationType" : {
+          "type" : "string",
+          "description" : "It indicates whether the payment was initiated by bank user, corporate or private client",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "beneficiaryPhoneNumber" : {
+          "type" : "string",
+          "description" : "Contains phone number of the beneficiary.",
+          "minLength" : 0,
+          "maxLength" : 22
+        },
+        "beneficiaryEmailId" : {
+          "type" : "string",
+          "description" : "Contains email id of the beneficary.",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "accountWithBankCountryId" : {
+          "type" : "string",
+          "description" : "The country of the beneficiary institution i.e. where the final creditor holds an account",
+          "minLength" : 0,
+          "maxLength" : 24
+        },
+        "paymentRequestedForexCustomerRate" : {
+          "type" : "string",
+          "description" : "It indicates the customer rate for the conversion between payment currency and ordering currency",
+          "minLength" : 0,
+          "maxLength" : 33
+        },
+        "accountType" : {
+          "type" : "string",
+          "description" : "Groups the products based on their type, eg, Checking, Savings, CD etc,.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "requestedAmount" : {
+          "type" : "string",
+          "description" : "Requested amount for funds authorisation",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "requestedCurrency" : {
+          "type" : "string",
+          "description" : "The currency the amount is requested in.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "preAuthorizationReference" : {
+          "type" : "string",
+          "description" : "Contains the pre authorization reference for manually authorized funds.",
+          "minLength" : 0,
+          "maxLength" : 25
+        },
+        "sourceType" : {
+          "type" : "string",
+          "description" : "Indicates source type to determine base amount. Possible values are BALANCE (base amount of a property), ACTIVITY ( transaction amount against an activity) or PROPERTY (this type is currently not supported)",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "cutOffTime" : {
+          "type" : "string",
+          "description" : "The Cut off time when all executions for the day are consolidated to create a trade",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "simulatedAt" : {
+          "type" : "string",
+          "description" : "Time when payment transaction was simulated",
+          "minLength" : 0,
+          "maxLength" : 11
+        },
+        "simulationChecked" : {
+          "type" : "string",
+          "description" : "Indicates if simulation is performed for the payment order",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "lockedEventReference" : {
+          "type" : "string",
+          "description" : "Captures the AC.LOCKED.EVENTS id if in case the funds is available and reserved.",
+          "minLength" : 0,
+          "maxLength" : 20
+        },
+        "simulationProduct" : {
+          "type" : "string",
+          "description" : "Contains the payment order product which is referred during simulation from channels.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "debtorAgent" : {
+          "type" : "string",
+          "description" : "Debtor agent details",
+          "minLength" : 0,
+          "maxLength" : 11
+        },
+        "messagePriority" : {
+          "type" : "string",
+          "description" : "Contains the priority code of the payment message",
+          "minLength" : 0,
+          "maxLength" : 15
+        },
+        "country" : {
+          "type" : "string",
+          "description" : "Identifies the country of the customer.",
+          "minLength" : 0,
+          "maxLength" : 7
+        },
+        "intermediaryFiBicCode" : {
+          "type" : "string",
+          "description" : "BIC code of Intermediary Financial institution",
+          "minLength" : 0,
+          "maxLength" : 21
+        },
+        "intermediaryFiRoutingNo" : {
+          "type" : "string",
+          "description" : "Routing number of Intermediary Financial institution",
+          "minLength" : 0,
+          "maxLength" : 23
+        },
+        "creditorName" : {
+          "type" : "string",
+          "description" : "Name or short title of the credit account",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "achBeneficiaryAcc" : {
+          "type" : "string",
+          "description" : "",
+          "minLength" : 0,
+          "maxLength" : 13
+        },
+        "achBeneficiaryAccName" : {
+          "type" : "string",
+          "description" : "",
+          "minLength" : 0,
+          "maxLength" : 70
+        },
+        "recBankSortCode" : {
+          "type" : "string",
+          "description" : "",
+          "minLength" : 0,
+          "maxLength" : 100
+        },
+        "channelType" : {
+          "type" : "string",
+          "description" : "Indicates the type of the Reachable Through channel",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "paymentReason" : {
+          "type" : "string",
+          "description" : "Contains the reason for performing the current activity",
+          "minLength" : 0,
+          "maxLength" : 6
+        },
+        "sourceOfFunds" : {
+          "type" : "string",
+          "description" : "Defines the source of funds for a deposit made or repayment done towards an account or loan",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "proofOfFunds" : {
+          "type" : "string",
+          "description" : "",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "depositorId" : {
+          "type" : "string",
+          "description" : "Id of the securities depository.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "depositorIdType" : {
+          "type" : "string",
+          "description" : "The name that is displayed for the depository",
+          "minLength" : 0,
+          "maxLength" : 35
+        }
+      }
+    },
+    "createPaymentOrder" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/PayloadHeader"
+        },
+        "body" : {
+          "$ref" : "#/definitions/createPaymentOrderBody"
+        }
+      },
+      "description" : "PaymentOrder"
+    },
+    "PaymentOrderResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ScreenHeader"
+        },
+        "body" : {
+          "$ref" : "#/definitions/PaymentOrderResponseBody"
+        }
+      },
+      "description" : "PaymentOrderResponse"
+    },
+    "ScreenHeader" : {
+      "properties" : {
+        "id" : {
+          "type" : "string",
+          "description" : "The Identifier of the record created"
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        },
+        "transactionStatus" : {
+          "type" : "string",
+          "description" : "The status of the transaction"
+        },
+        "uniqueIdentifier" : {
+          "type" : "string",
+          "description" : "The unique identifier/Message Reference of the record created."
+        },
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by T24"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        }
+      }
+    },
+    "PaymentOrderResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "narratives" : {
+          "type" : "array",
+          "description" : "The additional text printed on descriptive statements in addition to the standard narrative and/or reference",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "narrative" : {
+                "type" : "string",
+                "description" : "The additional text printed on descriptive statements in addition to the standard narrative and/or reference",
+                "minLength" : 0,
+                "maxLength" : 65
+              }
+            }
+          }
+        },
+        "additionalInformations" : {
+          "type" : "array",
+          "description" : "Additional Information provided to add context",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "additionalInformation" : {
+                "type" : "string",
+                "description" : "Additional Information provided to add context",
+                "minLength" : 0,
+                "maxLength" : 65
+              }
+            }
+          }
+        },
+        "remittanceInformations" : {
+          "type" : "array",
+          "description" : "Indicates the remittance information that is supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system, in an unstructured form.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "remittanceInformation" : {
+                "type" : "string",
+                "description" : "Indicates the remittance information that is supplied to enable the matching/reconciliation of an entry with the items that the payment is intended to settle, such as commercial invoices in an accounts' receivable system, in an unstructured form.",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "beneficiaryAddresses" : {
+          "type" : "array",
+          "description" : "The address of the Beneficiary if the customer number of the Beneficiary is not known",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "beneficiaryAddress" : {
+                "type" : "string",
+                "description" : "The address of the Beneficiary if the customer number of the Beneficiary is not known",
+                "minLength" : 0,
+                "maxLength" : 100
+              }
+            }
+          }
+        },
+        "signatories" : {
+          "type" : "array",
+          "description" : "",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "signatory" : {
+                "type" : "string",
+                "description" : "The authorised signatories for the payments can be specified here. More applicable in case of corporate payments where multiple signatories are required to sign a payment instruction",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "invoiceReferences" : {
+          "type" : "array",
+          "description" : "It provides the reference of the invoice ",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "invoiceReference" : {
+                "type" : "string",
+                "description" : "It provides the reference of the invoice ",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "charges" : {
+          "type" : "array",
+          "description" : "Defines the charges collected for a transaction",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "chargeType" : {
+                "type" : "string",
+                "description" : "Indicates the charge types which are applicable for the transaction. Example: CORRBKCHG",
+                "minLength" : 0,
+                "maxLength" : 20
+              },
+              "chargeName" : {
+                "type" : "string",
+                "description" : "The description of the charge to be taken for payment",
+                "minLength" : 0,
+                "maxLength" : 50
+              },
+              "chargeCurrency" : {
+                "type" : "string",
+                "description" : "Indicates the currency code of the charge account from where the fee is deducted",
+                "minLength" : 0,
+                "maxLength" : 14
+              },
+              "chargeAmount" : {
+                "type" : "number",
+                "description" : "Retrieves the Charge Amount after redeem",
+                "minimum" : 0,
+                "maximum" : 19
+              },
+              "chargeAccountCurrencyAmount" : {
+                "type" : "string",
+                "description" : "Holds the charge to be applied for the corresponding charge type for the order in the currency of the charge account",
+                "minLength" : 0,
+                "maxLength" : 27
+              }
+            }
+          }
+        },
+        "overrides" : {
+          "type" : "array",
+          "description" : "The override message is captured  that was generated at the time of commitment of the transaction to the database.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "override" : {
+                "type" : "string",
+                "description" : "The override message is captured  that was generated at the time of commitment of the transaction to the database.",
+                "minLength" : 0,
+                "maxLength" : 35
+              }
+            }
+          }
+        },
+        "reasons" : {
+          "type" : "array",
+          "description" : "Contains the reason for the creation of the Mandate",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "reason" : {
+                "type" : "string",
+                "description" : "Contains the reason for the creation of the Mandate",
+                "minLength" : 0,
+                "maxLength" : 6
+              }
+            }
+          }
+        },
+        "accountWithInstitutionAddresses" : {
+          "type" : "array",
+          "description" : "Contains the additional address lines of the account with institution.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "accountWithInstitutionAddress" : {
+                "type" : "string",
+                "description" : "Contains the additional address lines of the account with institution.",
+                "minLength" : 0,
+                "maxLength" : 100
+              }
+            }
+          }
+        },
+        "orderingPostAddrLine" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "debtorAddress" : {
+                "type" : "string",
+                "description" : "Debtor address details",
+                "minLength" : 0,
+                "maxLength" : 70
+              }
+            }
+          }
+        },
+        "contextNames" : {
+          "type" : "array",
+          "description" : "Field name returned by the payment engine (TPH) for information or further processing.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "contextName" : {
+                "type" : "string",
+                "description" : "Field name returned by the payment engine (TPH) for information or further processing.",
+                "minLength" : 0,
+                "maxLength" : 11
+              }
+            }
+          }
+        },
+        "contextValues" : {
+          "type" : "array",
+          "description" : "Field value returned by the payment engine (TPH) for information or further processing.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "contextValue" : {
+                "type" : "string",
+                "description" : "Field value returned by the payment engine (TPH) for information or further processing.",
+                "minLength" : 0,
+                "maxLength" : 12
+              }
+            }
+          }
+        },
+        "messageType" : {
+          "type" : "array",
+          "description" : "Defines the type of swift messages that are sent or received for a transaction",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "incomingMessageType" : {
+                "type" : "string",
+                "description" : "Indicates the supported message type to be received from the clearing house or the direct participant.",
+                "minLength" : 0,
+                "maxLength" : 19
+              }
+            }
+          }
+        },
+        "paymentOrderProductId" : {
+          "type" : "string",
+          "description" : "Indicates the payment order product for which payment is initiated",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "debitAccountId" : {
+          "type" : "string",
+          "description" : "Indicates the debit account number of the payment or transaction.",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "debitAccountIBAN" : {
+          "type" : "string",
+          "description" : "International Bank Account Number (IBAN) of the debtor account, required only for International transfers/payments outside the Bank. For example: GB98 MIDL07009312345678, FR7630006000011234567890189",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "debitCurrency" : {
+          "type" : "string",
+          "description" : "Currency of the debit account. For example: USD, EUR etc.",
+          "minLength" : 0,
+          "maxLength" : 13
+        },
+        "debitValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Date on which the amount will be debited for settlement"
+        },
+        "creditAccountId" : {
+          "type" : "string",
+          "description" : "Credit account identifier of the payment or transaction",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "creditAccountIBAN" : {
+          "type" : "string",
+          "description" : "Indicates the IBAN of the credit account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "orderingCustomerId" : {
+          "type" : "string",
+          "description" : "Indicates the customer id for the ordering customer",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "orderingCustomerName" : {
+          "type" : "string",
+          "description" : "Indicates the name of Ordering Customer",
+          "minLength" : 0,
+          "maxLength" : 140
+        },
+        "paymentCurrencyId" : {
+          "type" : "string",
+          "description" : "The currency of payment.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "amount" : {
+          "type" : "number",
+          "description" : "This is the payment amount",
+          "minimum" : 0,
+          "maximum" : 19
+        },
+        "executionDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Date on which the transaction or payment gets processed, i.e. the processing date of the transaction."
+        },
+        "treasuryRate" : {
+          "type" : "string",
+          "description" : "The Treasury rate for the conversion between payment currency and the ordering currency",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "forexSpread" : {
+          "type" : "string",
+          "description" : "The spread that is applied to the published internal exchange rates to derive the final exchange rate or the customer rate for the transaction for currency conversion between ordering currency and payment currency",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "orderingPaymentFxCustomerRate" : {
+          "type" : "string",
+          "description" : "The customer rate for the conversion between payment currency and ordering currency",
+          "minLength" : 0,
+          "maxLength" : 29
+        },
+        "orderingPortfolio" : {
+          "type" : "string",
+          "description" : "Indicates the portfolio id for the debit side if the account belongs to a specific portfolio",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "creditPortfolio" : {
+          "type" : "string",
+          "description" : "Indicates the portfolio id for the credit side if the account belongs to a specific portfolio",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "orderingReference" : {
+          "type" : "string",
+          "description" : "The reference related to the ordering details",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "chargeBearer" : {
+          "type" : "string",
+          "description" : "Bearer of the charges of the order. For example: BEN(All transaction charges are to be borne by the beneficiary customer.), OUR(All transaction charges are to be borne by the ordering customer.), SHA(Transaction charges on the Sender's side are to be borne by the ordering customer, transaction charges on the Receiver's side are to be borne by the beneficiary customer.)",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "beneficiaryId" : {
+          "type" : "string",
+          "description" : "Indicates the reference of the financial institution that allows access to the beneficiary information",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "beneficiaryAccountId" : {
+          "type" : "string",
+          "description" : "Unique account identifier of the beneficiary account number.",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "beneficiaryBIC" : {
+          "type" : "string",
+          "description" : "BIC (Bank Identifier Code) of the beneficiary customer ",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "beneficiaryName" : {
+          "type" : "string",
+          "description" : "Short title or short name of the beneficiary",
+          "minLength" : 0,
+          "maxLength" : 70
+        },
+        "accountWithBankBIC" : {
+          "type" : "string",
+          "description" : "This is the BIC code of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 27
+        },
+        "beneficiaryBankClearingCode" : {
+          "type" : "string",
+          "description" : "Clearing code or sort code of the beneficiary bank",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "accountWithBankClearingCode" : {
+          "type" : "string",
+          "description" : "This is the national clearing code or sort code of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "clearingChannel" : {
+          "type" : "string",
+          "description" : "Indicates the clearing channel for the payment in the ISO format of the Clearing System Identifiers",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "structuredCreditorReference" : {
+          "type" : "string",
+          "description" : "Contains description of the credit account reference",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "beneficiaryCountryCode" : {
+          "type" : "string",
+          "description" : "Creditor country code details",
+          "minLength" : 0,
+          "maxLength" : 22
+        },
+        "beneficiaryIBAN" : {
+          "type" : "string",
+          "description" : "International Bank Account Number (IBAN) of the beneficiary account, required only for International transfers/payments outside the Bank. For example: GB98 MIDL07009312345678, FR7630006000011234567890189",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "accountWithBankIBAN" : {
+          "type" : "string",
+          "description" : "This is the IBAN of the institution where beneficiary holds an account",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "requiredCreditValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "The credit value date i.e. tentative date on which the payment system will process the payment"
+        },
+        "purpose" : {
+          "type" : "string",
+          "description" : "Purpose identifier of the payment or transaction, for SEPA payments in general.",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "structuredCommunicationCode" : {
+          "type" : "string",
+          "description" : "Creditor reference in a coded form i.e - RADM (RemittanceAdviceMessage) - RPIN (RelatedPaymentInstruction) - FXDR (ForeignExchangeDealReference) - DISP (DispatchAdvice) - PUOR (PurchaseOrder) - SCOR (StructuredCommunicationReference)",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "structuredIssuer" : {
+          "type" : "string",
+          "description" : "Entity that assigns the identification",
+          "minLength" : 0,
+          "maxLength" : 65
+        },
+        "endToEndReference" : {
+          "type" : "string",
+          "description" : "Indicates the end to end reference for the payment. This field can be provided by the person who instructs the payment and this flows through the lifecycle of the payment.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "instructionIdReference" : {
+          "type" : "string",
+          "description" : "Indicates the SEPA purpose of the SEPA Payment",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "termsAndConditions" : {
+          "type" : "string",
+          "description" : "Specifies the terms and conditions in the text format for the payment instruction, if any.",
+          "minLength" : 0,
+          "maxLength" : 120
+        },
+        "indicativeRate" : {
+          "type" : "string",
+          "description" : "The indicative rate at the time of submitting a payment initiation request. Actual rate with which the payment will be processed will be calculated/ fetched during payment processing. ",
+          "minLength" : 0,
+          "maxLength" : 14
+        },
+        "chargeAccountId" : {
+          "type" : "string",
+          "description" : "Indicates the account to which the charges has to be levied. Used when charges are to be taken from a separate account",
+          "minLength" : 0,
+          "maxLength" : 34
+        },
+        "chargeAccountCurrencyId" : {
+          "type" : "string",
+          "description" : "When a charge account is specified, this field indicates the currency of the charge account",
+          "minLength" : 0,
+          "maxLength" : 23
+        },
+        "creditValueDate" : {
+          "type" : "string",
+          "format" : "date",
+          "description" : "Reference quoted by the credit account for a payment"
+        },
+        "PSDCompliant" : {
+          "type" : "string",
+          "description" : "Defines whether the transaction is PSD (Payment Services Directive) compliant or not.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "totalDebitAmount" : {
+          "type" : "string",
+          "description" : "The total debit amount including the charges associated for the payment",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "localInstrumentCode" : {
+          "type" : "string",
+          "description" : "List of transfer type has been mentioned locally in a record",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "recordStatus" : {
+          "type" : "string",
+          "description" : "General status of the record. Possible values: - null - authorised - IHLD - input, on hold - INAU - input, not authorised - INA2 - input, authorised, pending second authorisation - INAO - input, not authorised with blocking overrides - RNAU - reversed, not authorised - RNAO - reversed, not authorised with blocking overrides",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "bulkReference" : {
+          "type" : "string",
+          "description" : "Contains bulk master reference for the payment.",
+          "minLength" : 0,
+          "maxLength" : 13
+        },
+        "bulkTypeId" : {
+          "type" : "string",
+          "description" : "Identifier of the bulk update type record that holds default conditions required for Bulk Master creation. SINGLE and MULTI are two record references used by payment order application for processing payments induced through Bulk Master.",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "action" : {
+          "type" : "string",
+          "description" : "Refers to view or cancel options.",
+          "minLength" : 0,
+          "maxLength" : 6
+        },
+        "cancelReason" : {
+          "type" : "string",
+          "description" : "Contains the reason for which the payment is cancelled.",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "cancelRemark" : {
+          "type" : "string",
+          "description" : "Contains the remarks given for cancellation.",
+          "minLength" : 0,
+          "maxLength" : 12
+        },
+        "initiationTime" : {
+          "type" : "string",
+          "description" : "Initiation of the payment time details",
+          "minLength" : 0,
+          "maxLength" : 14
+        },
+        "orderInitiationType" : {
+          "type" : "string",
+          "description" : "It indicates whether the payment was initiated by bank user, corporate or private client",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "beneficiaryPhoneNumber" : {
+          "type" : "string",
+          "description" : "Contains phone number of the beneficiary.",
+          "minLength" : 0,
+          "maxLength" : 22
+        },
+        "beneficiaryEmailId" : {
+          "type" : "string",
+          "description" : "Contains email id of the beneficary.",
+          "minLength" : 0,
+          "maxLength" : 18
+        },
+        "accountWithBankCountryId" : {
+          "type" : "string",
+          "description" : "The country of the beneficiary institution i.e. where the final creditor holds an account",
+          "minLength" : 0,
+          "maxLength" : 24
+        },
+        "paymentRequestedForexCustomerRate" : {
+          "type" : "string",
+          "description" : "It indicates the customer rate for the conversion between payment currency and ordering currency",
+          "minLength" : 0,
+          "maxLength" : 33
+        },
+        "accountType" : {
+          "type" : "string",
+          "description" : "Groups the products based on their type, eg, Checking, Savings, CD etc,.",
+          "minLength" : 0,
+          "maxLength" : 35
+        },
+        "requestedAmount" : {
+          "type" : "string",
+          "description" : "Requested amount for funds authorisation",
+          "minLength" : 0,
+          "maxLength" : 19
+        },
+        "requestedCurrency" : {
+          "type" : "string",
+          "description" : "The currency the amount is requested in.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "preAuthorizationReference" : {
+          "type" : "string",
+          "description" : "Contains the pre authorization reference for manually authorized funds.",
+          "minLength" : 0,
+          "maxLength" : 25
+        },
+        "sourceType" : {
+          "type" : "string",
+          "description" : "Indicates source type to determine base amount. Possible values are BALANCE (base amount of a property), ACTIVITY ( transaction amount against an activity) or PROPERTY (this type is currently not supported)",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "cutOffTime" : {
+          "type" : "string",
+          "description" : "The Cut off time when all executions for the day are consolidated to create a trade",
+          "minLength" : 0,
+          "maxLength" : 10
+        },
+        "simulatedAt" : {
+          "type" : "string",
+          "description" : "Time when payment transaction was simulated",
+          "minLength" : 0,
+          "maxLength" : 11
+        },
+        "simulationChecked" : {
+          "type" : "string",
+          "description" : "Indicates if simulation is performed for the payment order",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "lockedEventReference" : {
+          "type" : "string",
+          "description" : "Captures the AC.LOCKED.EVENTS id if in case the funds is available and reserved.",
+          "minLength" : 0,
+          "maxLength" : 20
+        },
+        "simulationProduct" : {
+          "type" : "string",
+          "description" : "Contains the payment order product which is referred during simulation from channels.",
+          "minLength" : 0,
+          "maxLength" : 17
+        },
+        "debtorAgent" : {
+          "type" : "string",
+          "description" : "Debtor agent details",
+          "minLength" : 0,
+          "maxLength" : 11
+        },
+        "messagePriority" : {
+          "type" : "string",
+          "description" : "Contains the priority code of the payment message",
+          "minLength" : 0,
+          "maxLength" : 15
+        },
+        "country" : {
+          "type" : "string",
+          "description" : "Identifies the country of the customer.",
+          "minLength" : 0,
+          "maxLength" : 7
+        },
+        "intermediaryFiBicCode" : {
+          "type" : "string",
+          "description" : "BIC code of Intermediary Financial institution",
+          "minLength" : 0,
+          "maxLength" : 21
+        },
+        "intermediaryFiRoutingNo" : {
+          "type" : "string",
+          "description" : "Routing number of Intermediary Financial institution",
+          "minLength" : 0,
+          "maxLength" : 23
+        },
+        "creditorName" : {
+          "type" : "string",
+          "description" : "Name or short title of the credit account",
+          "minLength" : 0,
+          "maxLength" : 12
+        }
+      }
+    },
+    "ScreenErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/ScreenErrorResponseBody"
+        },
+        "override" : {
+          "$ref" : "#/definitions/overrideBody"
+        }
+      },
+      "description" : "ScreenErrorResponse"
+    },
+    "ErrorHeader" : {
+      "properties" : {
+        "audit" : {
+          "type" : "object",
+          "properties" : {
+            "T24_time" : {
+              "type" : "integer",
+              "format" : "int32",
+              "description" : "Time taken to response by T24"
+            },
+            "versionNumber" : {
+              "type" : "string",
+              "description" : "The CURR.NO. of the record"
+            },
+            "requestParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the request by IRIS"
+            },
+            "responseParse_time" : {
+              "type" : "number",
+              "description" : "Time taken to parse the response by IRIS"
+            }
+          }
+        },
+        "status" : {
+          "type" : "string",
+          "description" : "Status of the API(success/failed)"
+        }
+      }
+    },
+    "ScreenErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "errorDetails" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "fieldName" : {
+                "type" : "string",
+                "description" : "The name of the field"
+              },
+              "code" : {
+                "type" : "string",
+                "description" : "The identifier of the error message"
+              },
+              "message" : {
+                "type" : "string",
+                "description" : "The actual t24 error message "
+              }
+            }
+          }
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: "
+        }
+      }
+    },
+    "overrideBody" : {
+      "properties" : {
+        "overrideDetails" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "description" : "The identifier of the override."
+              },
+              "description" : {
+                "type" : "string",
+                "description" : "The actual override message."
+              },
+              "code" : {
+                "type" : "string",
+                "description" : "The code related to override message."
+              },
+              "options" : {
+                "type" : "array",
+                "description" : "The usable options for the override.",
+                "items" : {
+                  "type" : "string"
+                }
+              },
+              "type" : {
+                "type" : "string",
+                "description" : "The type of the override."
+              }
+            }
+          }
+        }
+      }
+    },
+    "BusinessScreenErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/BusinessScreenErrorResponseBody"
+        },
+        "override" : {
+          "$ref" : "#/definitions/overrideBody"
+        }
+      },
+      "description" : "BusinessScreenErrorResponse"
+    },
+    "BusinessScreenErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "errorDetails" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "fieldName" : {
+                "type" : "string",
+                "description" : "The name of the field"
+              },
+              "code" : {
+                "type" : "string",
+                "description" : "The identifier of the error message"
+              },
+              "message" : {
+                "type" : "string",
+                "description" : "The actual t24 error message for bad requests"
+              }
+            }
+          }
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: Business"
+        }
+      }
+    },
+    "SystemScreenErrorResponse" : {
+      "properties" : {
+        "header" : {
+          "$ref" : "#/definitions/ErrorHeader"
+        },
+        "error" : {
+          "$ref" : "#/definitions/SystemScreenErrorResponseBody"
+        },
+        "override" : {
+          "$ref" : "#/definitions/overrideBody"
+        }
+      },
+      "description" : "SystemScreenErrorResponse"
+    },
+    "SystemScreenErrorResponseBody" : {
+      "type" : "object",
+      "properties" : {
+        "errorDetails" : {
+          "type" : "array",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "fieldName" : {
+                "type" : "string",
+                "description" : "The name of the field"
+              },
+              "code" : {
+                "type" : "string",
+                "description" : "The identifier of the error message"
+              },
+              "message" : {
+                "type" : "string",
+                "description" : "The actual t24 error message caused by server"
+              }
+            }
+          }
+        },
+        "type" : {
+          "type" : "string",
+          "description" : "The identifier of error type: System"
+        }
+      }
+    }
+  }
+}

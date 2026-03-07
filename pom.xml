@@ -30,8 +30,8 @@
 		<java.version>17</java.version>
         <camel.version>4.17.0</camel.version>
         <execution.generate.id>pep.iris.v1</execution.generate.id>
-        <execution.generate.package>za.co.fnb.host2host.integration.pep.generated</execution.generate.package>
-        <execution.generate.inputSpec>swagger/test-api-v1.0.0-swagger.json</execution.generate.inputSpec>
+        <execution.generate.package>za.co.fnb.host2host.integration.pep.getaccountdetails.generated.v1</execution.generate.package>
+        <execution.generate.inputSpec>swagger/getAccountDetails-v1.0.0-swagger_PEP.json</execution.generate.inputSpec>
 	</properties>
 
 	<dependencies>
@@ -111,7 +111,7 @@
         <dependency>
             <groupId>za.co.fnb</groupId>
             <artifactId>camp-security</artifactId>
-            <version>0.0.6</version>
+            <version>0.0.7</version>
         </dependency>
 
         <dependency>

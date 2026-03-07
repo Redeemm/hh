@@ -141,6 +141,16 @@ public class InstitutionCredentialsService {
         return modelMapper.map(saved, InstitutionCredentialsResponse.class);
     }
 
+    public InstitutionCredentialsResponse getCredentials(Integer institutionId) {
+
+        InstitutionCredential credentials = institutionCredentialsRepository
+                .findByInstitution_InstitutionId(institutionId)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No credentials found for institution id: " + institutionId));
+
+        return modelMapper.map(credentials, InstitutionCredentialsResponse.class);
+    }
+
     public GenerateApiKeyResponse getApiKey(Integer institutionId) {
 
         InstitutionCredential credentials = institutionCredentialsRepository
