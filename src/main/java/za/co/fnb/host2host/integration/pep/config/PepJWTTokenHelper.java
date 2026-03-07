@@ -15,11 +15,11 @@ public class PepJWTTokenHelper {
     @Autowired
     private PepPropertiesConfig pepPropertiesConfig;
 
-    public String getPepPaymentOrderBearerToken(){
-        return pepConsumerJWTService.getBearerToken(pepPropertiesConfig.getPepConsumerCreatePaymentOrderAud());
-    }
-
     public String getPepGetPaymentStatusBearerToken() {
         return pepConsumerJWTService.getBearerToken(pepPropertiesConfig.getPepConsumerGetPaymentStatusAud());
+    }
+
+    public String getPepGetAccountDetailsBearerToken() {
+        return pepConsumerJWTService.getBearerToken(pepPropertiesConfig.getPepConsumerGetAccountDetailsAud());
     }
 }

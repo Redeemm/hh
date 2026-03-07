@@ -11,13 +11,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientRequestException;
 import reactor.netty.http.client.HttpClient;
+import reactor.util.retry.Retry;
 import za.co.fnb.host2host.integration.pep.config.PepJWTTokenHelper;
 import za.co.fnb.host2host.integration.pep.enums.HeaderVariableEnum;
 import za.co.fnb.host2host.integration.pep.getpaymentstatus.generated.v1.GetPaymentStatusDataRequestBody;
 import za.co.fnb.host2host.integration.pep.getpaymentstatus.generated.v1.PaymentStatusResponse;
 
 import javax.net.ssl.SSLException;
+import java.time.Duration;
 import java.util.UUID;
 
 @Slf4j
@@ -53,6 +56,10 @@ public class GetPaymentStatusApiConnector {
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(PaymentStatusResponse.class)
+                .retryWhen(Retry.fixedDelay(3, Duration.ofSeconds(2))
+                        .filter(throwable -> throwable instanceof WebClientRequestException)
+                        .onRetryExhaustedThrow((spec,signal)-> signal.failure())
+                )
                 .block();
 
         log.info("Received response from PEP Get Payment Status API: {}", response);

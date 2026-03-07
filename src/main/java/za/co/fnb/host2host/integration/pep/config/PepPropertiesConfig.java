@@ -32,13 +32,10 @@ public class PepPropertiesConfig {
     @Value("${pep.consumer.iris.get.account.details.uri}")
     private String pepConsumerGetAccountDetailsUri;
 
-    @Value("${pep.consumer.iris.create.payment.order.uri}")
-    private String pepConsumerCreatePaymentOrderUri;
-
-    @Value("${pep.consumer.iris.create.payment.order.aud}")
-    private String pepConsumerCreatePaymentOrderAud;
-
     @Value("${pep.consumer.iris.get.payment.status.aud}")
     private String pepConsumerGetPaymentStatusAud;
+
+    @Value("${pep.consumer.iris.get.account.details.aud}")
+    private String pepConsumerGetAccountDetailsAud;
 
 }

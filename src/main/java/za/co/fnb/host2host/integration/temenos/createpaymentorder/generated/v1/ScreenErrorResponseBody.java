@@ -1,0 +1,114 @@
+package za.co.fnb.host2host.integration.temenos.createpaymentorder.generated.v1;
+
+import java.util.Objects;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+import jakarta.annotation.Generated;
+
+/**
+ * ScreenErrorResponseBody
+ */
+
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-03-04T10:51:13.949777Z[Africa/Accra]", comments = "Generator version: 7.5.0")
+public class ScreenErrorResponseBody {
+
+  @Valid
+  private List<@Valid ScreenErrorResponseBodyErrorDetailsInner> errorDetails = new ArrayList<>();
+
+  private String type;
+
+  public ScreenErrorResponseBody errorDetails(List<@Valid ScreenErrorResponseBodyErrorDetailsInner> errorDetails) {
+    this.errorDetails = errorDetails;
+    return this;
+  }
+
+  public ScreenErrorResponseBody addErrorDetailsItem(ScreenErrorResponseBodyErrorDetailsInner errorDetailsItem) {
+    if (this.errorDetails == null) {
+      this.errorDetails = new ArrayList<>();
+    }
+    this.errorDetails.add(errorDetailsItem);
+    return this;
+  }
+
+  /**
+   * Get errorDetails
+   * @return errorDetails
+  */
+  @Valid 
+  @Schema(name = "errorDetails", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("errorDetails")
+  public List<@Valid ScreenErrorResponseBodyErrorDetailsInner> getErrorDetails() {
+    return errorDetails;
+  }
+
+  public void setErrorDetails(List<@Valid ScreenErrorResponseBodyErrorDetailsInner> errorDetails) {
+    this.errorDetails = errorDetails;
+  }
+
+  public ScreenErrorResponseBody type(String type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * The identifier of error type: 
+   * @return type
+  */
+  
+  @Schema(name = "type", description = "The identifier of error type: ", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("type")
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    ScreenErrorResponseBody screenErrorResponseBody = (ScreenErrorResponseBody) o;
+    return Objects.equals(this.errorDetails, screenErrorResponseBody.errorDetails) &&
+        Objects.equals(this.type, screenErrorResponseBody.type);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(errorDetails, type);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class ScreenErrorResponseBody {\n");
+    sb.append("    errorDetails: ").append(toIndentedString(errorDetails)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
+    }
+    return o.toString().replace("\n", "\n    ");
+  }
+}
+
